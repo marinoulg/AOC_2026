@@ -80,8 +80,65 @@ def part_2(input_="puzzle_input",
 
     return(results)[k-1][1]
 
-print(part_1("example"))
-print(part_2("example"))
-print()
-print(part_1())
-print(part_2())
+# print(part_1("example"))
+# print(part_2("example"))
+# print()
+# print(part_1())
+# print(part_2())
+
+# -------------------------------- Another possibility --------------------------------
+# cf solution video for https://neetcode.io/problems/top-k-elements-in-list/solution in my way
+
+def initialize(input_="puzzle_input", k=3):
+    input_ = open(f"day_1/{input_}.txt", "r").read().split()
+    count = {}
+    freq = [[] for i in range(len(input_))]
+    # print(freq)
+
+    for n in input_:
+        if n not in count: count[n] = 1
+        else: count[n] += 1
+
+    for num, count in count.items():
+        freq[count].append(num)
+
+    return freq
+
+def part_1(input_="puzzle_input", k=3):
+    freq = initialize(input_, k)
+    res = []
+    for elem in freq[::-1]:
+        if elem != []:
+            res.append(elem)
+        if len(res) == 3:
+            break
+
+    res = ("".join(str([str(elem) for elem in res])).replace("[","").replace("]","").replace("'","").replace('"',"").replace(",","").split()[:3])
+    res = [int(elem) for elem in res]
+
+    result = 1
+    for elem in res:
+        result*=elem
+    return(result)
+
+def part_2(input_="puzzle_input", k=3):
+    freq = initialize(input_, k)
+    res = []
+    for elem in freq:
+        if elem != []:
+            res.append(elem)
+        if len(res) == 3:
+            break
+
+    res = ("".join(str([str(elem) for elem in res])).replace("[","").replace("]","").replace("'","").replace('"',"").replace(",","").split()[:3])
+    res = [int(elem) for elem in res]
+
+    result = 1
+    for elem in res:
+        result*=elem
+    return(result)
+
+# print(part_1("example"))
+# print(part_2("example"))
+# print(part_1())
+# print(part_2())
