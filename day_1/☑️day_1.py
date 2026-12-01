@@ -99,9 +99,6 @@ def initialize(input_="puzzle_input", k=3):
         if n not in count: count[n] = 1
         else: count[n] += 1
 
-    for num, count in count.items():
-        freq[count].append(num)
-
     return freq
 
 def part_1(input_="puzzle_input", k=3):
@@ -142,3 +139,36 @@ def part_2(input_="puzzle_input", k=3):
 # print(part_2("example"))
 # print(part_1())
 # print(part_2())
+
+# -------------------------------- Another possibility --------------------------------
+# from my solution submitted at https://neetcode.io/problems/top-k-elements-in-list/solution
+
+def topKFrequent(input_="puzzle_input",
+                 k=3,
+                 part_1=False, part_2=False) -> list[int]:
+    # k = le nombre de chiffres attendus dans l'array finale
+    input_ = open(f"day_1/{input_}.txt", "r").read().split()
+    nums = [int(elem) for elem in input_]
+
+    mydict = {}
+    for num in nums:
+        if num not in mydict: mydict[num] = 1
+        else: mydict[num] += 1
+
+    values = list(mydict.values())
+
+    if part_1: reverse = True
+    else: reverse = False
+    values_to_keep = (sorted(values, reverse=reverse)[:k])
+
+    result = [key if value in values_to_keep else 1 for key, value in mydict.items()]
+    # print(result)
+
+    res = 1
+    for elem in result:
+        res*=elem
+
+    return res
+
+print(topKFrequent(part_1=True))
+print(topKFrequent(part_2=True))
