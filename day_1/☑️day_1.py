@@ -30,6 +30,7 @@ def interm(input_="puzzle_input",
     res = dict(res)
     return res
 
+# -------------------------------- PART 1 --------------------------------
 def part_1(input_="puzzle_input",
            k = 3):
 
