@@ -10,6 +10,7 @@ def create_coordinates(input_):
     coordinates = []
     for i, elem in enumerate(input_):
         for j, char in enumerate(elem):
+            print((i,j))
             if char=="#":
                 coordinates.append((i,j))
     return coordinates
@@ -64,31 +65,26 @@ def all_possible_squares_for_1_coord_rotated(coordinates, start, possibles, pair
             tmp.append((x_start-i-j, y_start-i+j))
             tmp = list(set(tmp))
             if len(tmp)== 4: possibles.append(sorted(tmp))
+            else: next
     poss = []
     for elem in possibles:
         if elem not in poss:
             poss.append(elem)
-    # print(len(poss))
-    # poss = []
-    # for elem in poss:
-    #     if elem not in poss:
-    #         poss.append(elem)
-    # print(len(poss))
     return poss
 
 def res_p2(input_):
     coordinates = create_coordinates(input_)
     pairs = get_pairs(coordinates)
-    # print(len(coordinates))
     squares = []
     possibles = []
     for elem in tqdm(coordinates[::-1]):
-        # possibles = all_possible_squares_for_1_coord(coordinates, elem, possibles)
         possibles = all_possible_squares_for_1_coord_rotated(coordinates, elem, possibles, pairs)
 
     for elem in possibles:
-        if len(list(set(elem))) == 4: squares.append((list(set(elem))))
-    return (len(squares))
+        elem = list(set(elem))
+        if len(elem) == 4: squares.append(elem)
+    print(len(squares))
+    return res(input_) + (len(squares))
 
 before = datetime.now()
 print(res_p2(input_))
