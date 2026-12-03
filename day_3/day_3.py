@@ -1,2 +1,79 @@
-input_="puzzle_input"
+from datetime import datetime
+
+# input_="puzzle_input"
+input_="examplep26"
 input_ = open(f"day_3/{input_}.txt", "r").read().split()
+# print(input_)
+
+def create_coordinates(input_):
+    coordinates = []
+    for i, elem in enumerate(input_):
+        for j, char in enumerate(elem):
+            if char=="#":
+                coordinates.append((i,j))
+    return coordinates
+
+def all_possible_squares_for_1_coord(coordinates, start, possibles):
+    x_start, y_start = start
+    for i, _ in enumerate(coordinates):
+        i +=1
+        tmp = []
+        if (x_start, y_start-i) in coordinates:
+            tmp.append((x_start, y_start-i))
+            tmp.append((x_start, y_start))
+            if (x_start-i, y_start) in coordinates: tmp.append((x_start-i, y_start))
+            if (x_start-i, y_start-i) in coordinates: tmp.append((x_start-i, y_start-i))
+            if len(list(set(tmp))) == 4: possibles.append(list(set(tmp)))
+    return possibles
+
+def res(input_):
+    coordinates = create_coordinates(input_)
+    squares = []
+    possibles = []
+    for elem in coordinates[::-1]:
+        possibles = all_possible_squares_for_1_coord(coordinates, elem, possibles)
+    for elem in possibles:
+        if len(list(set(elem))) == 4: squares.append((list(set(elem))))
+    return (len(squares))
+
+# print(res(input_))
+
+# ------------------------ PART 2 ------------------------
+def all_possible_squares_for_1_coord_rotated(coordinates, start, possibles):
+    x_start, y_start = start
+    for i, _ in enumerate(coordinates):
+        i+= 1
+        for j, _ in enumerate(coordinates):
+            j+=1
+            tmp = []
+            if (x_start-j, y_start-i) in coordinates and (x_start-i, y_start+j) in coordinates and (x_start-i-j, y_start+j-i) in coordinates:
+                tmp.append((x_start-j, y_start-i))
+                tmp.append((x_start, y_start))
+                tmp.append((x_start-i, y_start+j))
+                tmp.append((x_start-i-j, y_start-i+j))
+                tmp = list(set(tmp))
+                if len(tmp)== 4: possibles.append(sorted(tmp))
+            #     else: next
+            # else: next
+    poss = []
+    for elem in possibles:
+        if elem not in poss: poss.append(elem)
+    return poss
+
+def res_p2(input_):
+    coordinates = create_coordinates(input_)
+    squares = []
+    possibles = []
+    for elem in coordinates[::-1]:
+        # possibles = all_possible_squares_for_1_coord(coordinates, elem, possibles)
+        possibles = all_possible_squares_for_1_coord_rotated(coordinates, elem, possibles)
+    for elem in possibles:
+        if len(list(set(elem))) == 4: squares.append((list(set(elem))))
+    return res(input_) + (len(squares))
+
+before = datetime.now()
+print(res_p2(input_))
+after = datetime.now()
+print(after-before)
+
+# 391 too low
