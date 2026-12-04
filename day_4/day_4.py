@@ -89,17 +89,18 @@ def delete_last_interr(inputs_):
 # new_input = delete_last_interr(els)
 # print(new_input)
 
-elem = "?r?vg"
-if len(set(elem.replace("?",""))) > elem.count("?") and elem[1] != "?" and elem[0] == "?":
-    old_char = elem[0]
-    sequence = old_char
-    for char in elem[1:]:
-        if char == "?":
-            sequence += old_char
-        else:
-            sequence += char
-            old_char = char
-    sequence = sequence[-1] + sequence[1:-1]
+elem = "???ybr"
+# print(len(set(elem)))
+# if len(set(elem.replace("?",""))) > elem.count("?") and elem[1] != "?" and elem[0] == "?":
+#     old_char = elem[0]
+#     sequence = old_char
+#     for char in elem[1:]:
+#         if char == "?":
+#             sequence += old_char
+#         else:
+#             sequence += char
+#             old_char = char
+#     sequence = sequence[-1] + sequence[1:-1]
 
 # print(sequence)
 
@@ -231,16 +232,107 @@ def first_part(input_, testdict2):
                 # print((elem_og, sequence))
                 # sequences.append((elem_og, sequence))
                 to_pop.append(_)
-            elif len(elem) == 7 and elem[0] == elem[2] == "?" and elem[1] != elem[3] != elem[-1] and set(elem[4:-1])==set("?"):
+            elif len(elem) == 7 and elem[0] == elem[2] and elem[2] == "?" and elem[1] != elem[3] and elem[3] != elem[-1] and set(elem[4:-1])==set("?"):
                 sequence = elem[3]+elem[1]+elem[-1]+elem[3]
                 # print((elem_og, sequence))
                 # sequences.append((elem_og, sequence))
                 to_pop.append(_)
-            elif elem[0] == elem[1] == "?" and set(elem[3:-2]) == set("?") and elem[-1] != elem[2] != "?" and elem.count("?")%2==0:
+            elif elem[0] == elem[1] and elem[1] == "?" and set(elem[3:-2]) == set("?") and elem[-1] != elem[2] and elem[2] != "?" and elem.count("?")%2==0:
                 sequence = elem[2]+elem[-1]
-                print((elem_og, sequence))
+                # print((elem_og, sequence))
                 # sequences.append((elem_og, sequence))
                 to_pop.append(_)
+            elif elem[0] != elem[1] and elem[0] != "?" and elem[1] != "?" and elem[1] == elem[-1] and len(elem[2:-1])==4 and len(set(elem))==3:
+                sequence = elem[:1]+elem[1]+elem[1]+elem[1]
+                # print((elem_og, sequence))
+                # sequences.append((elem_og, sequence))
+                to_pop.append(_)
+            elif elem[-3] != "?" and elem[-1] != elem[-3] and elem[-3] !="?" and len(set(elem))==3 and set(elem[:-3])==set("?"):
+                if len((elem[:-3]))%2==0:
+                    sequence = elem[-1]+elem[-3]+elem[-1]
+                    # print((elem_og, sequence))
+                    # sequences.append((elem_og, sequence))
+                    to_pop.append(_)
+                else:
+                    sequence = elem[-1]+elem[-1]+elem[-3]
+                    # print((elem_og, sequence))
+                    # sequences.append((elem_og, sequence))
+                    to_pop.append(_)
+            elif elem[0] == elem[-1] and elem[0] != "?" and elem[-2]==elem[-3] and set(elem[1:4])==set("?"):
+                    sequence = elem[0]+elem[-2]+elem[-2]
+                    # print((elem_og, sequence))
+                    # sequences.append((elem_og, sequence))
+                    to_pop.append(_)
+            elif elem[0] == elem[-1] and elem[1] != "?" and elem[0] != elem[1] and set(elem[2:-1])==set("?") and len((elem[2:-1]))==3:
+                    sequence = elem[0]+elem[1]+elem[0]
+                    # print((elem_og, sequence))
+                    # sequences.append((elem_og, sequence))
+                    to_pop.append(_)
+            elif len(set(elem)) == 3 and elem[0] == "?" and elem[-2] == elem[0] and elem[1] == elem[3] and elem[1] == elem[-1] and elem[-2] == "?":
+                    sequence = elem[2]+elem[1]
+                    # print((elem_og, sequence))
+                    # sequences.append((elem_og, sequence))
+                    to_pop.append(_)
+            elif len(set(elem)) == 3 and elem[0] != "?" and elem[0] == elem[1] and elem[0] == elem[-1] and elem[2] != "?" and elem[2] != elem[0] and set(elem[3:-1])==set("?") :
+                sequence = elem[:3]
+                # print((elem_og, sequence))
+                sequences.append((elem_og, sequence))
+                to_pop.append(_)
+            elif set(elem[:3])==set("?") and len(set(elem[3:]))> 1 and "?" not in set(elem[3:]):
+                if len(elem[3:])==2:
+                    sequence = elem[-1]+elem[-2]
+                    # print((elem_og, sequence))
+                    sequences.append((elem_og, sequence))
+                    to_pop.append(_)
+                elif len(elem[3:])==3:
+                    sequence = elem[3:]
+                    # print((elem_og, sequence))
+                    sequences.append((elem_og, sequence))
+                    to_pop.append(_)
+                elif len(elem[3:])>3 and elem[-1] == elem[-3]:
+                    sequence = elem[-1]+elem[-2]+elem[-3]+elem[3:-3]
+                    # print((elem_og, sequence))
+                    sequences.append((elem_og, sequence))
+                    to_pop.append(_)
+                else:
+                    sequence = elem[-3:]+elem[-4]
+                    # print((elem_og, sequence))
+                    sequences.append((elem_og, sequence))
+                    to_pop.append(_)
+            elif elem[0] != "?" and elem[0] != elem[3] and elem[3] == elem[4] and set(elem[1:4]) == set("?"):
+                if len(elem)==7:
+                    sequence = elem[0]+elem[-2]+elem[-1]*2
+                    # print((elem_og, sequence))
+                    sequences.append((elem_og, sequence))
+                    to_pop.append(_)
+                elif len(elem)==8:
+                    if elem[-2] != "?" and elem[-3] == "?":
+                        sequence = elem[0] + elem[-2] + elem[-2] + elem[-1]
+                        # print((elem_og, sequence))
+                        sequences.append((elem_og, sequence))
+                        to_pop.append(_)
+                    else:
+                        if elem[0] == elem[-1]:
+                            sequence = elem[0] + elem[-3:]
+                            # print((elem_og, sequence))
+                            sequences.append((elem_og, sequence))
+                            to_pop.append(_)
+                        else:
+                            sequence = elem[0] + elem[-3]*2 + elem[-1]
+                            # print((elem_og, sequence))
+                            sequences.append((elem_og, sequence))
+                            to_pop.append(_)
+            # elif
+
+
+
+
+
+
+
+
+
+
 
 
 
