@@ -173,9 +173,29 @@ def first_part(input_, testdict2):
             elif len(elem) == 7 and elem[0] == elem[-1] and elem[1] != elem[-2] and set(elem[2:-2])==set("?"):
                 sequence = elem[-2]+elem[0]+elem[1]
                 if sequence[0] == "?": sequence = sequence[1:]
-                print((elem_og, sequence))
+                # print((elem_og, sequence))
                 sequences.append((elem_og, sequence))
                 to_pop.append(_)
+            elif len(set(elem)) == 2 and "?" in elem:
+                sequence = list(set(elem.replace("?","")))[0]
+                # print((elem_og, sequence))
+                sequences.append((elem_og, sequence))
+                to_pop.append(_)
+            elif len(elem) == 7 and elem[0] == elem[-1] and set(elem[1:4])==set("?") and elem[-2]=="?":
+                sequence = elem[0]+elem[-3]+elem[-3]
+                # print((elem_og, sequence))
+                sequences.append((elem_og, sequence))
+                to_pop.append(_)
+            elif elem[0] != "?" and elem[-1] != "?" and set(elem[1:-1])==set("?") and len(set(elem))==3:
+                if len(elem[1:-1])%2==1: sequence = elem[0] + elem[-1] + elem[-1]
+                else: sequence = elem[0] + elem[-1]
+                # print((elem_og, sequence))
+                sequences.append((elem_og, sequence))
+                to_pop.append(_)
+            
+
+
+
 
 
             # elif elem.count("?") < len(set(elem.replace("?",""))) and elem_og[-1]=="?":
