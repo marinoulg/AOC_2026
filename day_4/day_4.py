@@ -1,6 +1,7 @@
-input_="example"
+input_="puzzle_input"
+# input_ = 'example'
 input_ = open(f"day_4/{input_}.txt", "r").read().split()
-print(input_)
+# print(input_)
 print()
 
 def return_sequence_without_extra_exclam(sequence):
@@ -11,132 +12,293 @@ def return_sequence_without_extra_exclam(sequence):
         else:
             return sequence
 
-input_dict_count = []
-input_all_length = []
-input_all_sets = []
-for elem in input_:
-    input_all_sets.append(sorted(list(set(elem))))
-    tmp = {}
-    for char in elem:
-        if char in tmp: tmp[char] += 1
-        else: tmp[char] = 1
-    input_dict_count.append(list(tmp.items()))
-    input_all_length.append((len(elem)))
+def create_testdict(input_):
+    testdict = []
+    for elem in input_:
+        tmp = {}
+        for char in elem:
+            if char in tmp: tmp[char] += 1
+            else: tmp[char] = 1
+        testdict.append(tmp)
+    return testdict
 
-# print(input_dict_count)
-# missing cases of "test"
-# for elem in input_:
-#     print(elem, end = " — ")
-#     if elem[0] != "?":
-#         letter = elem[0]
-#         list_tmp = (elem.replace(letter," ").split())
-#         if len(list_tmp) > 1 and len(set(list_tmp)) == 1:
-#             sequence = ("r"+list_tmp[0])
-#             print("sequence:", sequence)
-#         else:
-#             ""
-#             print()
+def condition0(sequences, to_pop, _, elem):
+    sequence = elem.replace("?", "")
+    sequences.append((elem, sequence))
+    to_pop.append(_)
+    _ += 1
+    return sequences, to_pop, _
 
-#     else:
-#         elem_bis = elem.replace("?", "")
-#         # print(elem, end=": ")
-#         if len(elem_bis) > 1 :
-#             if len(elem) - len(elem_bis) == 1:
-#                 sequence = elem_bis
-#                 print("sequence:", sequence)
-#             else:
-#                 letter = elem[0]
-#                 print()
-#             # print("letter:", letter)
-#         elif len(elem_bis) == 1:
-#             sequence = elem_bis[0]
-#             print("sequence:", sequence)
-#         else:
-#             sequence = "r"
-#             print("sequence:", sequence)
+def condition1(sequences, to_pop, _, elem):
+    sequence = elem[0]+elem[-1]+elem[-1]
+    sequences.append((elem, sequence))
+    to_pop.append(_)
+    return sequences, to_pop
 
-test = ['o??v???y', '??bg?v??']
+def condition2(sequences, to_pop, _, elem):
+    sequence = elem.replace("?", elem[-1])
+    sequences.append((elem, sequence))
+    to_pop.append(_)
+    return sequences, to_pop
 
-test_input_dict_count = [
-    [('o', 1), ('?', 5), ('v', 1), ('y', 1)],
-    [('?', 5), ('b', 1), ('g', 1), ('v', 1)]
-    ]
+def condition3(sequences, to_pop, _, elem, elem_og):
+    sequence = elem[-1] + elem[0]+elem[0]
+    sequences.append((elem_og, sequence))
+    to_pop.append(_)
+    return sequences, to_pop
 
-testdict = []
-for elem in test:
-    tmp = {}
-    for char in elem:
-        if char in tmp: tmp[char] += 1
-        else: tmp[char] = 1
-    testdict.append(tmp)
+def condition4(sequences, to_pop, _, elem, elem_og):
+    """"""
+    sequence = elem[-1]+elem[-1]+elem[2]
+    sequences.append((elem_og, sequence))
+    to_pop.append(_)
+    return sequences, to_pop
 
-print(testdict)
-print()
+def condition5(sequences, to_pop, _, elem):
+    sequence = (list(set(elem.replace("?",""))))[0]
+    sequences.append((elem, sequence))
+    to_pop.append(_)
+    return sequences, to_pop
 
-for _, elem in enumerate(test):
-    # print(elem, end = " — ")
-    if elem[0] != "?":
-        letter = elem[0]
-        list_tmp = (elem.replace(letter," ").split())
-        if len(list_tmp) > 1 and len(set(list_tmp)) == 1:
-            sequence = ("r"+list_tmp[0])
-            # print("sequence:", sequence)
-        # else:
-        #     print()
+def condition6(sequences, to_pop, _, elem, count):
+    for idx in range(len(elem)-1):
+        if elem[idx]=="?": count+=1
+        if elem[idx+1] != "?" and elem[idx] != "?":
+            if count%2==0:
+                sequence = elem[idx]+elem[idx+1]
+                sequences.append(sequence)
+            else:
+                sequence = elem[idx+1]+elem[idx]
+                sequences.append(sequence)
+            to_pop.append(_)
+    return sequences, to_pop
 
-    else:
-            ""
-            c = 0
-            for i, char in enumerate(elem):
-                if char == "?":
-                    elem = elem.replace(char, "", 1)
-                    c+=1
-                    testdict[_][char] -= 1
+
+def first_part(input_, testdict2):
+    sequences = []
+    to_pop = []
+    # "???yv??" --> vy
+    for _ in range(len(input_)):
+        elem = input_[_]
+        # print(elem, set(elem)== set("?"))
+        elem_og = elem
+        if set(elem) != set("?") and "?" in elem :
+            if (list(testdict2[_].values())) == [1,1]:
+                if len(elem) == 2:
+                    sequences, to_pop, _= condition0(sequences, to_pop, _, elem)
+            if len(elem) == 3 and elem[1] == "?":
+                sequences, to_pop = condition1(sequences, to_pop, _, elem)
+            elif len(elem) == 4 and testdict2[_]["?"] == 1:
+                sequences, to_pop = condition2(sequences, to_pop, _, elem)
+            elif len(elem) == 4 and elem.count("?") == 2 and elem[0] == "?":
+                elem = elem[1:]
+                if len(elem) == 3 and elem[1] == "?":
+                    sequences, to_pop = condition3(sequences, to_pop, _, elem, elem_og)
+            elif len(elem) == 4 and elem.count("?") == 2 and elem[-1] == "?":
+                    elem = elem[:-1]
+                    if len(elem) == 3 and elem[1] == "?":
+                        sequences, to_pop = condition1(sequences, to_pop, _, elem)
+            elif len(elem) == 5 and elem.count("?") == 3 and elem[0] == "?" and elem[1] == "?" and elem[3] == "?":
+                sequences, to_pop = condition4(sequences, to_pop, _, elem, elem_og)
+
+            # elif len(set(elem)) == 3 and "?" in elem:
+            #     for i, char in enumerate(elem):
+            #         if char != "?" and i != 0:
+            #             left = elem[:i]
+            #             right = elem[i:]
+            #             # print((left, right))
+                        # break
+                # if len(left)
+
+
+
+
+            #     # sequence = elem.replace("?", elem[-1])
+            #     sequences.append((elem, sequence))
+            #     # print(elem, sequence)
+            #     to_pop.append(_)
+
+            else:
+                if len(list(set(elem.replace("?","")))) == 1:
+                    sequences, to_pop = condition5(sequences, to_pop, _, elem)
+                else:
+                    del testdict2[_]["?"]
+                    count = 0
+                    if len(testdict2[_]) == 2 and (list(testdict2[_].values())) == [1,1]:
+                        sequences, to_pop = condition6(sequences, to_pop, _, elem, count)
+
+        elif set(elem) == set("?"):
+            sequence = "r"
+            sequences.append((elem, sequence))
+            # print(elem, sequence)
+            to_pop.append(_)
+        else:
+            sequence = elem
+            sequences.append((elem, sequence))
+            to_pop.append(_)
+
+
+    return sequences, to_pop
+
+
+def second_part(input_, sequences, testdict):
+    for _, elem in enumerate(input_):
+        elem_og = elem
+        print(elem, end=": ")
+        if "?" not in elem:
+            sequence = elem
+            print(sequence) # "or"
+            sequences.append((elem_og, sequence))
+            next
+
+        elif elem[0] != "?":
+            letter = elem[0]
+            list_tmp = (elem.replace(letter," ").split())
+            if len(list_tmp) > 1 and len(set(list_tmp)) == 1:
+                sequence = ("r"+list_tmp[0])
+                print(sequence) # 'rgbrgbrgbr'
+                sequences.append((elem_og, sequence))
+            elif set(list_tmp[0]) == set("?"):
+                sequence = elem[0]
+                print(sequence) # "r???"
+                sequences.append((elem_og, sequence))
+            else:
+                interrog = testdict[_]["?"]
+                c = 0
+                start = elem[0]
+                word =str()
+                for i, char in enumerate(elem):
+                    if char == "?":
+                        testdict[_][char] -= 1
+                        c+=1
+                        word += char
+                    else:
+                        testdict[_][char] -= 1
+                        if c > 0: c+=1
+                        word += char
+
+                    if char == start and c > 0:
+                        break
+                    # print(testdict[_], end="..")
+
+                if i == len(elem):
                     if testdict[_][char] == 0: del testdict[_][char]
+                    if testdict[_]["?"] >= 0 and len(testdict[_])==2:
+                        sequence = elem[:interrog]
+                        break
+                    # print(testdict[_], end="..")
+
+                    del testdict[_]["?"]
+                    char = (list(testdict[_].keys())[0])
+                    sequence = elem_og[:len(sequence)].replace("?", char)
+                    sequence = sequence.replace("?", char)
+                    sequences.append((elem_og, sequence))
+                    print(sequence) # 'o??v???y'
 
                 else:
-                    next
-                    if c > 0:
-                        c+=1
-                        testdict[_][char] -= 1
-                        if testdict[_][char] == 0: del testdict[_][char]
-                    ""
-                print(elem, char, testdict[_])
+                    word = (word[:-1])
+                    print(word, end = " — " )
+                    tmpdict = {}
+                    for p, cha in enumerate(word):
+                        if cha != "?":
+                            if cha in tmpdict: tmpdict[cha].append(p)
+                            else: tmpdict[cha] = p
 
-                if testdict[_]["?"] >= 0 and len(testdict[_])==2:
-                    sequence = elem
-                    break
-            sequence = return_sequence_without_extra_exclam(sequence)
-            print("sequence:", sequence)
+                    if len(word)%2 == 0:
+                        count = 0
+                        for v in tmpdict.values():
+                            count -= v
+                        count = count + 1  # to account for range distance: idx4 - idx0 = 4 inclusive, or = 3 steps to go from idx0 to idx4
+                        if count%2==0 and len(tmpdict) == 2:
+                            sequence = "".join(list(tmpdict.keys()))
+                        elif count%3==0 and len(tmpdict) == 2:
+                            l = list(tmpdict.keys())
+                            # l.remove(elem[0])
+                            sequence = l[0] + l[1]*2
+                            print(sequence)
+                            sequences.append((elem_og, sequence)) # o???g?o?
 
+        else:
+            elem_bis = elem.replace("?", "")
+            elem_og = elem
+            if len(elem_bis) > 1 :
+                if len(elem) - len(elem_bis) == 1:
+                    sequence = elem_bis
+                    print(sequence) # '?rv'
+                    sequences.append((elem_og, sequence))
 
+                else:
+                    c = 0
+                    for i, char in enumerate(elem):
+                        if char == "?":
+                            elem = elem.replace(char, "", 1)
+                            c+=1
+                            testdict[_][char] -= 1
+                            if testdict[_][char] == 0: del testdict[_][char]
 
+                        else:
+                            next
+                            if c > 0:
+                                c+=1
+                                testdict[_][char] -= 1
+                                if testdict[_][char] == 0: del testdict[_][char]
 
+                        if testdict[_]["?"] >= 0 and len(testdict[_])==2:
+                            sequence = elem
+                            break
+                    sequence = return_sequence_without_extra_exclam(sequence)
+                    # print(sequence, end ="..")
+                    del testdict[_]["?"]
+                    char = (list(testdict[_].keys())[0])
+                    sequence = elem_og[:len(sequence)].replace("?", char)
+                    print(sequence) # '??bg?v??'
+                    sequences.append((elem_og, sequence))
+            elif len(elem_bis) == 1:
+                sequence = elem_bis[0]
+                print(sequence) # '??b?????'
+                sequences.append((elem_og, sequence))
+            else:
+                sequence = "r"
+                print(sequence) # '???'
+                sequences.append((elem_og, sequence))
 
-# sequence = return_sequence_without_extra_exclam(sequence)
-# print(sequence)
+    print()
+    seqs = []
+    for i, elem in enumerate(sequences):
+        elem_og, sequence = elem
+        if len(set(elem_og)) == 1:
+            sequences.pop(i)
+            sequences.insert(i, elem_og[0])
+            seqs.append(len(elem_og[0]))
+        else: seqs.append(len(elem_og))
+    return sequences, seqs
 
-    # else:
-    #     ""
-    #     c = 0
-    #     for i, char in enumerate(elem):
-    #         print(char)
-    #         if char == "?":
-    #             elem = elem.replace(char, "", 1)
-    #             c+=1
-    #             testdict[_][char] -= 1
-    #         else:
-    #             next
-    #             if c > 0:
-    #                 c+=1
-    #                 testdict[_][char] -= 1
-    #             # c += 1
-    #             ""
-    #         # print(elem, c, testdict[_])
-    #         if testdict[_]["?"] - c == 0:
-    #             # print(char)
-    #             sequence = elem
-    #             break
-    #     print("sequence:", sequence)
+def final():
+    for i, elem in enumerate(sequences):
+        if set(elem) == 1:
+            sequences.pop(i)
+            sequences.insert(elem[0])
 
-    #     print()
+    print()
+    return (sum(seqs))
+
+testdict = create_testdict(input_)
+testdict2 = testdict.copy()
+print(len(input_))
+# print()
+sequences, to_pop = first_part(input_, testdict2)
+# print(len(input_) - len(to_pop))
+print()
+to_pop = list(set(to_pop))
+print(len(input_) - len(to_pop))
+for idx in to_pop[::-1]:
+    input_.pop(idx)
+
+i = 0
+for elem in input_:
+    print(elem)
+    i+=1
+    if i >20:
+        break
+
+# sequences, seqs = second_part(input_, sequences, testdict)
