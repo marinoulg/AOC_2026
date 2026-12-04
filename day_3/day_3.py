@@ -131,31 +131,31 @@ right = all_coords[k:]
 # print()
 # print(right+left)
 
-for i, elem in enumerate(right+left):
-    x,y = elem
-    if elem in coordinates_hash:
-        print("#", end="")
-        i += 1
-    else:
-        print('.', end="")
-        i += 1
-    if i % (len(input_))==0 and i != 0: print()
-print()
+stack_all_coords = []
+tmp = []
+for i, elem in enumerate(input_):
+    # print(elem, end = " ")
+    i+=1
+    tmp.append(elem)
+    if len(elem) % (len(input_))==0 and i != 0:
+        # print()
+        stack_all_coords.append(tmp)
+        tmp = []
 
-k += 1
-left = all_coords[:k]
-right = all_coords[k:]
-# print(all_coords)
+print()
+# print(stack_all_coords)
+for elem in stack_all_coords:
+    print(elem)
+
+
+
+# for i, elem in enumerate(right+left):
+#     x,y = elem
+#     if elem in coordinates_hash:
+#         print("#", end="")
+#         i += 1
+#     else:
+#         print('.', end="")
+#         i += 1
+#     if i % (len(input_))==0 and i != 0: print()
 # print()
-# print(right+left)
-
-for i, elem in enumerate(right+left):
-    x,y = elem
-    if elem in coordinates_hash:
-        print("#", end="")
-        i += 1
-    else:
-        print('.', end="")
-        i += 1
-    if i % (len(input_))==0 and i != 0: print()
-print()
