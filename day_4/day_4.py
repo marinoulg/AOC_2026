@@ -213,9 +213,31 @@ def first_part(input_, testdict2):
                         sequence += char
                         old_char = char
                 sequence = sequence[-1] + sequence[1:-1]
-                print((elem_og, sequence))
+                # print((elem_og, sequence))
                 sequences.append((elem_og, sequence))
                 to_pop.append(_)
+            elif len(elem) == 6 and elem[0] != elem[1] and elem[0] != elem[-1] and set(elem[2:-1])==set("?") and elem[0] != "?":
+                sequence = elem[0]+elem[1]+elem[-1]
+                # print((elem_og, sequence))
+                sequences.append((elem_og, sequence))
+                to_pop.append(_)
+            elif elem[0] == elem[2] and elem[0] != "?" and elem[0] != elem[-1] and set(elem[3])==set("?") and set(elem[4])==set("?") and set(elem[1]) == set("?") and len(elem)%2==0:
+                sequence = elem[0]+elem[-1]
+                # print((elem_og, sequence))
+                sequences.append((elem_og, sequence))
+                to_pop.append(_)
+            elif len(set(elem.replace("?",""))) > elem.count("?") and set(elem[:1])==set("?") and elem.count("?") == 2:
+                sequence = elem[2:]
+                # print((elem_og, sequence))
+                # sequences.append((elem_og, sequence))
+                to_pop.append(_)
+            elif len(elem) == 7 and elem[0] == elem[2] == "?" and elem[1] != elem[3] != elem[-1] and set(elem[4:-1])==set("?"):
+                sequence = elem[3]+elem[1]+elem[-1]+elem[3]
+                print((elem_og, sequence))
+                # sequences.append((elem_og, sequence))
+                to_pop.append(_)
+
+
 
 
 
