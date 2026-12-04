@@ -89,6 +89,18 @@ def delete_last_interr(inputs_):
 # new_input = delete_last_interr(els)
 # print(new_input)
 
+elem = "rovr?b"
+if len(set(elem.replace("?",""))) > elem.count("?") and elem[0] != "?":
+    old_char = elem[0]
+    sequence = old_char
+    for char in elem[1:]:
+        if char == "?":
+            sequence += old_char
+        else:
+            sequence += char
+            old_char = char
+
+print(sequence)
 
 def first_part(input_, testdict2):
     sequences = []
@@ -146,6 +158,25 @@ def first_part(input_, testdict2):
                 # print((elem_og, sequence))
                 sequences.append((elem_og, sequence))
                 to_pop.append(_)
+            elif len(set(elem.replace("?",""))) > elem.count("?") and elem[0] != "?":
+                old_char = elem[0]
+                sequence = old_char
+                for char in elem[1:]:
+                    if char == "?":
+                        sequence += old_char
+                    else:
+                        sequence += char
+                        old_char = char
+                # print((elem_og, sequence))
+                sequences.append((elem_og, sequence))
+                to_pop.append(_)
+            elif len(elem) == 7 and elem[0] == elem[-1] and elem[1] != elem[-2] and set(elem[2:-2])==set("?"):
+                sequence = elem[-2]+elem[0]+elem[1]
+                if sequence[0] == "?": sequence = sequence[1:]
+                print((elem_og, sequence))
+                sequences.append((elem_og, sequence))
+                to_pop.append(_)
+
 
             # elif elem.count("?") < len(set(elem.replace("?",""))) and elem_og[-1]=="?":
             #     old = elem[0]
