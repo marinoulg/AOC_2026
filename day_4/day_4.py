@@ -233,9 +233,15 @@ def first_part(input_, testdict2):
                 to_pop.append(_)
             elif len(elem) == 7 and elem[0] == elem[2] == "?" and elem[1] != elem[3] != elem[-1] and set(elem[4:-1])==set("?"):
                 sequence = elem[3]+elem[1]+elem[-1]+elem[3]
+                # print((elem_og, sequence))
+                # sequences.append((elem_og, sequence))
+                to_pop.append(_)
+            elif elem[0] == elem[1] == "?" and set(elem[3:-2]) == set("?") and elem[-1] != elem[2] != "?" and elem.count("?")%2==0:
+                sequence = elem[2]+elem[-1]
                 print((elem_og, sequence))
                 # sequences.append((elem_og, sequence))
                 to_pop.append(_)
+
 
 
 
