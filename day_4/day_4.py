@@ -48,7 +48,6 @@ def condition3(sequences, to_pop, _, elem, elem_og):
     return sequences, to_pop
 
 def condition4(sequences, to_pop, _, elem, elem_og):
-    """"""
     sequence = elem[-1]+elem[-1]+elem[2]
     sequences.append((elem_og, sequence))
     to_pop.append(_)
@@ -74,26 +73,58 @@ def condition6(sequences, to_pop, _, elem, count):
     return sequences, to_pop
 
 
+def delete_last_interr(inputs_):
+    new_input = []
+    for elem in inputs_:
+        elem_og = elem
+        # print(elem, end=" — ")
+        if set(elem) != set("?"):
+            while elem[-1] == "?":
+                elem = elem[:-1]
+            # print(elem)
+        new_input.append((elem_og, elem))
+    return new_input
+
+# els = ["y???y??", "ogy???", "o??r???", "?r?", "???", "????o"]
+# new_input = delete_last_interr(els)
+# print(new_input)
+
+
 def first_part(input_, testdict2):
     sequences = []
     to_pop = []
+    new_input = delete_last_interr(input_)
     # "???yv??" --> vy
-    for _ in range(len(input_)):
-        elem = input_[_]
-        # print(elem, set(elem)== set("?"))
-        elem_og = elem
+    for _, inputs in zip(range(len(new_input)), new_input):
+        elem_og, elem = inputs
+
         if set(elem) != set("?") and "?" in elem :
             if (list(testdict2[_].values())) == [1,1]:
                 if len(elem) == 2:
                     sequences, to_pop, _= condition0(sequences, to_pop, _, elem)
             if len(elem) == 3 and elem[1] == "?":
                 sequences, to_pop = condition1(sequences, to_pop, _, elem)
+            elif len(elem) == 3 and elem[-1] == "?" and elem[0] != "?":
+                sequence = elem[:-1]
+                # print((elem_og, sequence))
+                sequences.append((elem_og, sequence))
+                to_pop.append(_)
+            elif len(elem) == 3 and elem[-1] == "?" and elem[0] == "?":
+                sequence = elem[1]
+                # print((elem_og, sequence))
+                sequences.append((elem_og, sequence))
+                to_pop.append(_)
             elif len(elem) == 4 and testdict2[_]["?"] == 1:
                 sequences, to_pop = condition2(sequences, to_pop, _, elem)
             elif len(elem) == 4 and elem.count("?") == 2 and elem[0] == "?":
                 elem = elem[1:]
                 if len(elem) == 3 and elem[1] == "?":
                     sequences, to_pop = condition3(sequences, to_pop, _, elem, elem_og)
+                if elem[0] == "?":
+                    sequence = elem[1:]
+                    # print((elem_og, sequence))
+                    sequences.append((elem_og, sequence))
+                    to_pop.append(_)
             elif len(elem) == 4 and elem.count("?") == 2 and elem[-1] == "?":
                     elem = elem[:-1]
                     if len(elem) == 3 and elem[1] == "?":
@@ -101,11 +132,42 @@ def first_part(input_, testdict2):
             elif len(elem) == 5 and elem.count("?") == 3 and elem[0] == "?" and elem[1] == "?" and elem[3] == "?":
                 sequences, to_pop = condition4(sequences, to_pop, _, elem, elem_og)
 
+            # elif elem.count("?") < len(set(elem.replace("?",""))) and elem_og[-1]=="?":
+            #     old = elem[0]
+            #     sequence = old
+            #     for el in elem[1:]:
+            #         if el == "?":
+            #             sequence += old
+            #         else:
+            #             old=el
+            #         print((elem_og, sequence))
+            #         sequences.append((elem_og, sequence))
+            #         to_pop.append(_)
             # elif len(set(elem)) == 3 and "?" in elem:
             #     for i, char in enumerate(elem):
             #         if char != "?" and i != 0:
             #             left = elem[:i]
             #             right = elem[i:]
+            #             break
+            #     for elem in right[::-1]:
+            #         if elem == "?":
+            #             right = right.replace(elem, "", 1)
+            #     # print(right)
+            #     if len(right) == 3 and len(left)==2 and set(right[:2])==set("?") and left[0]=="?":
+            #         print(True)
+            #         sequence = right[2]+left[1]
+            #         print((elem_og, sequence))
+            #         sequences.append((elem_og, sequence))
+            #         to_pop.append(_)
+
+
+
+            #     if len(left) == 3 and left[0] != "?" and left[0] != right[0] and left.count(left[0]) == 1 and right.count(right[0]) == 1 and set(right[1:]) == set("?"):
+            #         sequence = left[0]+right[0]
+            #         # print((elem_og, sequence))
+            #         sequences.append((elem_og, sequence))
+            #         to_pop.append(_)
+
             #             # print((left, right))
                         # break
                 # if len(left)
