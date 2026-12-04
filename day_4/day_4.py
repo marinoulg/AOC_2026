@@ -89,8 +89,8 @@ def delete_last_interr(inputs_):
 # new_input = delete_last_interr(els)
 # print(new_input)
 
-elem = "rovr?b"
-if len(set(elem.replace("?",""))) > elem.count("?") and elem[0] != "?":
+elem = "?r?vg"
+if len(set(elem.replace("?",""))) > elem.count("?") and elem[1] != "?" and elem[0] == "?":
     old_char = elem[0]
     sequence = old_char
     for char in elem[1:]:
@@ -99,8 +99,9 @@ if len(set(elem.replace("?",""))) > elem.count("?") and elem[0] != "?":
         else:
             sequence += char
             old_char = char
+    sequence = sequence[-1] + sequence[1:-1]
 
-print(sequence)
+# print(sequence)
 
 def first_part(input_, testdict2):
     sequences = []
@@ -158,18 +159,6 @@ def first_part(input_, testdict2):
                 # print((elem_og, sequence))
                 sequences.append((elem_og, sequence))
                 to_pop.append(_)
-            elif len(set(elem.replace("?",""))) > elem.count("?") and elem[0] != "?":
-                old_char = elem[0]
-                sequence = old_char
-                for char in elem[1:]:
-                    if char == "?":
-                        sequence += old_char
-                    else:
-                        sequence += char
-                        old_char = char
-                # print((elem_og, sequence))
-                sequences.append((elem_og, sequence))
-                to_pop.append(_)
             elif len(elem) == 7 and elem[0] == elem[-1] and elem[1] != elem[-2] and set(elem[2:-2])==set("?"):
                 sequence = elem[-2]+elem[0]+elem[1]
                 if sequence[0] == "?": sequence = sequence[1:]
@@ -192,7 +181,42 @@ def first_part(input_, testdict2):
                 # print((elem_og, sequence))
                 sequences.append((elem_og, sequence))
                 to_pop.append(_)
-            
+            elif len(set(elem))==3 and elem.count("?") == 2 and elem[0] == elem[1] and elem[0] == "?":
+                sequence = elem[2:]
+                # print((elem_og, sequence))
+                sequences.append((elem_og, sequence))
+                to_pop.append(_)
+            elif len(set(elem))==3 and elem.count("?") == 4 and elem[0] == elem[1] and elem[0] == "?" and elem[0] == elem[3] and elem[3] == elem[4]:
+                sequence = elem[2] + elem[-1]
+                # print((elem_og, sequence))
+                sequences.append((elem_og, sequence))
+                to_pop.append(_)
+            elif len(set(elem.replace("?",""))) > elem.count("?") and elem[0] != "?":
+                old_char = elem[0]
+                sequence = old_char
+                for char in elem[1:]:
+                    if char == "?":
+                        sequence += old_char
+                    else:
+                        sequence += char
+                        old_char = char
+                # print((elem_og, sequence))
+                sequences.append((elem_og, sequence))
+                to_pop.append(_)
+            elif len(set(elem.replace("?",""))) > elem.count("?") and elem[1] != "?" and elem[0] == "?":
+                old_char = elem[0]
+                sequence = old_char
+                for char in elem[1:]:
+                    if char == "?":
+                        sequence += old_char
+                    else:
+                        sequence += char
+                        old_char = char
+                sequence = sequence[-1] + sequence[1:-1]
+                print((elem_og, sequence))
+                sequences.append((elem_og, sequence))
+                to_pop.append(_)
+
 
 
 
