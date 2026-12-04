@@ -27,7 +27,7 @@ def all_possible_squares_for_1_coord(coordinates, start, possibles):
     return possibles
 
 def res(input_):
-    coordinates = create_coordinates(input_)
+    coordinates = create_coordinates(input_, c="#")
     squares = []
     possibles = []
     for elem in coordinates[::-1]:
