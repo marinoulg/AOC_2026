@@ -131,6 +131,21 @@ def first_part(input_, testdict2):
                         sequences, to_pop = condition1(sequences, to_pop, _, elem)
             elif len(elem) == 5 and elem.count("?") == 3 and elem[0] == "?" and elem[1] == "?" and elem[3] == "?":
                 sequences, to_pop = condition4(sequences, to_pop, _, elem, elem_og)
+            elif len(elem) == 4 and elem.count("?") == 2 and elem[0] != "?" and elem[-1] != "?":
+                sequence = elem[0] + elem[-1]
+                # print((elem_og, sequence))
+                sequences.append((elem_og, sequence))
+                to_pop.append(_)
+            elif len(elem) == 4 and elem.count("?") == 1 and elem[2] == "?" and elem[0] != elem[1] and elem[1] == elem[3]:
+                sequence = elem[:2]
+                # print((elem_og, sequence))
+                sequences.append((elem_og, sequence))
+                to_pop.append(_)
+            elif len(elem)==5 and elem[0]=="?" and elem.count("?") == 3 and elem[1] != elem[-1] and elem[1] != "?" and elem[-1] != "?":
+                sequence = elem[-1] + elem[1]
+                # print((elem_og, sequence))
+                sequences.append((elem_og, sequence))
+                to_pop.append(_)
 
             # elif elem.count("?") < len(set(elem.replace("?",""))) and elem_og[-1]=="?":
             #     old = elem[0]
