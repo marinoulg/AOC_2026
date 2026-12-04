@@ -82,80 +82,11 @@ def res_p2(input_):
         elem = list(set(elem))
         if len(elem) == 4: squares.append(elem)
     print(len(squares))
-    return res(input_) + (len(squares))
+    return (len(squares))
 
 # before = datetime.now()
 # print(res_p2(input_))
 # after = datetime.now()
 # print(after-before)
 
-# 391 too low
-coordinates_hash = create_coordinates(input_, "#")
-coordinates_points = create_coordinates(input_, ".")
-pairs = get_pairs(coordinates_hash)
-# for pair in pairs:
-#     print(pair)
-# print(len(pairs))
-print(coordinates_hash)
-print()
-# print(coordinates_points)
-# print()
-all_coords = []
-for i, elem in enumerate(input_):
-    for j, char in enumerate(elem):
-        all_coords.append((i,j))
-
-# print((all_coords))
-if len(input_)%2 == 1:
-    middle = int(len(input_)/2)
-
-print((middle, middle))
-
-# original
-for i, elem in enumerate(all_coords):
-    x,y = elem
-    if elem in coordinates_hash:
-        print("#", end="")
-        i += 1
-    else:
-        print('.', end="")
-        i += 1
-    if i % (len(input_))==0 and i != 0: print()
-print()
-
-# starting clock-wise rotation
-k = 1
-left = all_coords[:k]
-right = all_coords[k:]
-# print(all_coords)
-# print()
-# print(right+left)
-
-stack_all_coords = []
-tmp = []
-for i, elem in enumerate(input_):
-    # print(elem, end = " ")
-    i+=1
-    tmp.append(elem)
-    if len(elem) % (len(input_))==0 and i != 0:
-        # print()
-        stack_all_coords.append(tmp)
-        tmp = []
-
-print()
-# print(stack_all_coords)
-for elem in stack_all_coords:
-    print(elem)
-
-
-
-# for i, elem in enumerate(right+left):
-#     x,y = elem
-#     if elem in coordinates_hash:
-#         print("#", end="")
-#         i += 1
-#     else:
-#         print('.', end="")
-#         i += 1
-#     if i % (len(input_))==0 and i != 0: print()
-# print()
+# 391 too low — 1630 too high
