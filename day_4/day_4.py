@@ -322,7 +322,32 @@ def first_part(input_, testdict2):
                             # print((elem_og, sequence))
                             sequences.append((elem_og, sequence))
                             to_pop.append(_)
-            # elif
+            elif elem[0] == "?" and elem[1] != "?" and (set(elem[2:-2])==set("?") or set(elem[2:-3])==set("?")):
+                if elem[1]==elem[-1]:
+                    if ("?" not in elem[2:-2] or "?" not in elem[2:-3]):
+                        sequence = elem[-2] + elem[-1]*2
+                        # print((elem_og, sequence))
+                        sequences.append((elem_og, sequence))
+                        to_pop.append(_)
+                    elif set(elem[2:-2])==set("?"):
+                        if len(elem)== 7:
+                            sequence = elem[-1]*2 + elem[-2]
+                            # print((elem_og, sequence))
+                            sequences.append((elem_og, sequence))
+                            to_pop.append(_)
+                        elif len(elem)==8:
+                            sequence = elem[-2] + elem[-1]
+                            # print((elem_og, sequence))
+                            sequences.append((elem_og, sequence))
+                            to_pop.append(_)
+                    # elif len(set(elem))==3 and elem[-2] != "?":
+                    #     sequence = elem[-2] + elem[-1]*4
+                    #     print((elem_og, sequence))
+                    #     sequences.append((elem_og, sequence))
+                    #     to_pop.append(_)
+
+                    # else:
+                    #     print(elem)
 
 
 
