@@ -124,42 +124,16 @@ for i, elem in enumerate(all_coords):
 print()
 
 # starting clock-wise rotation
-def one_rotation_anticlockwise(coordinates_hash, middle):
-    new_coords = []
-    for elem in coordinates_hash:
-        x,y = elem
-        if x <= middle and y < middle:
-            y -= 1
-        elif x >= middle and y > middle:
-            y += 1
-        elif x < middle and y > middle:
-            x -= 1
-        elif x > middle and y < middle:
-            x += 1
+k = 1
+left = all_coords[:k]
+right = all_coords[k:]
+# print(all_coords)
+# print()
+# print(right+left)
 
-        new_coords.append((x,y))
-    return new_coords
-
-def one_rotation_clockwise(coordinates_hash, middle):
-    new_coords = []
-    for elem in coordinates_hash:
-        x,y = elem
-        if x <= middle and y < middle:
-            x += 1
-        elif x >= middle and y > middle:
-            x -= 1
-        elif x < middle and y > middle:
-            y -= 1
-        elif x > middle and y < middle:
-            y += 1
-
-        new_coords.append((x,y))
-    return new_coords
-
-new_coords = one_rotation_anticlockwise(coordinates_hash, middle)
-print(new_coords)
-for i, elem in enumerate(all_coords):
-    if elem in new_coords:
+for i, elem in enumerate(right+left):
+    x,y = elem
+    if elem in coordinates_hash:
         print("#", end="")
         i += 1
     else:
@@ -168,10 +142,16 @@ for i, elem in enumerate(all_coords):
     if i % (len(input_))==0 and i != 0: print()
 print()
 
-new_coords = one_rotation_anticlockwise(new_coords, middle)
-print(new_coords)
-for i, elem in enumerate(all_coords):
-    if elem in new_coords:
+k += 1
+left = all_coords[:k]
+right = all_coords[k:]
+# print(all_coords)
+# print()
+# print(right+left)
+
+for i, elem in enumerate(right+left):
+    x,y = elem
+    if elem in coordinates_hash:
         print("#", end="")
         i += 1
     else:
@@ -179,73 +159,3 @@ for i, elem in enumerate(all_coords):
         i += 1
     if i % (len(input_))==0 and i != 0: print()
 print()
-
-new_coords = one_rotation_anticlockwise(new_coords, middle)
-print(new_coords)
-for i, elem in enumerate(all_coords):
-    if elem in new_coords:
-        print("#", end="")
-        i += 1
-    else:
-        print('.', end="")
-        i += 1
-    if i % (len(input_))==0 and i != 0: print()
-print()
-
-new_coords = one_rotation_anticlockwise(new_coords, middle)
-print(new_coords)
-for i, elem in enumerate(all_coords):
-    if elem in new_coords:
-        print("#", end="")
-        i += 1
-    else:
-        print('.', end="")
-        i += 1
-    if i % (len(input_))==0 and i != 0: print()
-print()
-
-# new_coords = one_rotation_clockwise(new_coords, middle)
-# print(new_coords)
-# for i, elem in enumerate(all_coords):
-#     if elem in new_coords:
-#         print("#", end="")
-#         i += 1
-#     else:
-#         print('.', end="")
-#         i += 1
-#     if i % (len(input_))==0 and i != 0: print()
-# print()
-
-# new_coords = one_rotation_clockwise(new_coords, middle)
-# print(new_coords)
-# for i, elem in enumerate(all_coords):
-#     if elem in new_coords:
-#         print("#", end="")
-#         i += 1
-#     else:
-#         print('.', end="")
-#         i += 1
-#     if i % (len(input_))==0 and i != 0: print()
-# print()
-# new_coords = one_rotation_clockwise(new_coords, middle)
-# print(new_coords)
-# for i, elem in enumerate(all_coords):
-#     if elem in new_coords:
-#         print("#", end="")
-#         i += 1
-#     else:
-#         print('.', end="")
-#         i += 1
-#     if i % (len(input_))==0 and i != 0: print()
-# print()
-# new_coords = one_rotation_clockwise(new_coords, middle)
-# print(new_coords)
-# for i, elem in enumerate(all_coords):
-#     if elem in new_coords:
-#         print("#", end="")
-#         i += 1
-#     else:
-#         print('.', end="")
-#         i += 1
-#     if i % (len(input_))==0 and i != 0: print()
-# print()
