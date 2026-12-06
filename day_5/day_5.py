@@ -1,5 +1,9 @@
 from string import ascii_lowercase
 
+input_="example"
+input_ = open(f"day_5/{input_}.txt", "r").read().split()
+# print(input_)
+
 def num_pressed(num, displayed_value):
     """
     [A]: When pressed, appends A to the displayed value.
@@ -109,52 +113,41 @@ def working_program(input_):
             res.append(displayed)
     return res
 
-def create_dict_letterrs(input_):
-    mydict = {}
-    for i, elem in enumerate(input_):
-        mydict[ascii_lowercase[i]] = (elem)
-    return mydict
 
-def combination_with_X(with_b, res, letter, mydict):
+tmp = {}
+for i, elem in enumerate(input_):
+    tmp[ascii_lowercase[i]] = (elem)
+
+res = []
+with_b = ["abb", "abc", "abd", "abe", "abf", "acb", "adb", "aeb", "afb", "aab", "aba"]
+
+def with_y(with_b, res, letter):
     for elem in with_b:
         # with c
         elem = elem.replace(letter,"y")
         elem = elem.replace("b",letter)
         elem = elem.replace("y","b")
         un, dos, tres = elem
-        # print(elem, working_program([mydict[un], mydict[dos], mydict[tres]]))
-        res.append(working_program([mydict[un], mydict[dos], mydict[tres]]))
+        # print(elem, working_program([tmp[un], tmp[dos], tmp[tres]]))
+        res.append(working_program([tmp[un], tmp[dos], tmp[tres]]))
     return res
 
-def result(input_, poss_combinations):
-    mydict = create_dict_letterrs(input_)
+res = with_y(with_b, res, "a")
+res = with_y(with_b, res, "b")
+res = with_y(with_b, res, "c")
+res = with_y(with_b, res, "d")
+res = with_y(with_b, res, "e")
+res = with_y(with_b, res, "f")
+res.append(working_program([tmp["a"], tmp["a"], tmp["a"]]))
 
-    res = []
-    for letter_to_replace in ascii_lowercase[:len(input_)]:
-        res = combination_with_X(poss_combinations, res, letter_to_replace, mydict)
+results = []
+for elem in res:
+    un, deux, trois = elem
+    results.append(un)
+    results.append(deux)
+    results.append(trois)
 
-    res.append(working_program([mydict["a"], mydict["a"], mydict["a"]]))
-
-    results = []
-    for elem in res:
-        un, deux, trois = elem
-        results.append(un)
-        results.append(deux)
-        results.append(trois)
-
-    print(list(set(results)))
-
-    return sum(list(set(results)))
-
-
-input_ex ="example"
-input_ex = open(f"day_5/{input_ex}.txt", "r").read().split()
-print((input_ex))
-# if len(input_) == 6
-poss_combinations_ex = ["abb", "abc", "abd", "abe", "abf", "acb", "adb", "aeb", "afb", "aab", "aba"]
-print("example:", result(input_ex, poss_combinations_ex))
-
-# input_ ="puzzle_input"
-# input_ = open(f"day_5/{input_}.txt", "r").read().split()
-# poss_combinations = ["abc","abd","abe","abf","abg","abh","abi","aba","abb","acb","adb","aeb","afb","agb","ahb","aib", "abb"]
-# print("puzzle:", result(input_, poss_combinations_ex))
+print(len(results))
+print(len(set(results)))
+print(list(set(results)))
+print(sum(list(set(results))))
