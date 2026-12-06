@@ -107,27 +107,28 @@ def working_program(input_):
             res.append(displayed)
     return res
 
-def create_dict_letters(input_):
+def create_dict_letterrs(input_):
     mydict = {}
     for i, elem in enumerate(input_):
         mydict[ascii_lowercase[i]] = (elem)
     return mydict
 
-def combination_with_X(with_b, res, important_letter, mydict, first_to_replace="b"):
+def combination_with_X(with_b, res, letter, mydict, first_to_replace="b"):
     for elem in with_b:
-        elem = elem.replace(important_letter,"y")
-        elem = elem.replace(first_to_replace,important_letter)
+        # with c
+        elem = elem.replace(letter,"y")
+        elem = elem.replace(first_to_replace,letter)
         elem = elem.replace("y",first_to_replace)
         un, dos, tres = elem
         # print(elem, working_program([mydict[un], mydict[dos], mydict[tres]]))
         res.append(working_program([mydict[un], mydict[dos], mydict[tres]]))
     return res
 
-def result(input_, poss_combinations, important_letter):
-    mydict = create_dict_letters(input_)
+def result(input_, poss_combinations, first_to_replace, important_letter):
+    mydict = create_dict_letterrs(input_)
     tmp = []
     for letter in mydict.keys():
-        tmp = combination_with_X(poss_combinations, tmp, important_letter=important_letter, mydict=mydict, first_to_replace=letter)
+        tmp = combination_with_X(poss_combinations, tmp, letter, mydict, first_to_replace)
     tmp.append(working_program([mydict[important_letter], mydict[important_letter], mydict[important_letter]]))
 
     results = []
@@ -141,11 +142,9 @@ def result(input_, poss_combinations, important_letter):
 
 input_ex ="example"
 input_ex = open(f"day_5/{input_ex}.txt", "r").read().split()
-poss_combinations_ex = ["abb", "abc", "abd",
-                        "abe", "abf", "acb",
-                        "adb", "aeb", "afb",
-                        "aab", "aba"]
-print("example:", sum(result(input_ex, poss_combinations_ex, "a")))
+# if len(input_) == 6
+poss_combinations_ex = ["abb", "abc", "abd", "abe", "abf", "acb", "adb", "aeb", "afb", "aab", "aba"]
+print("example:", sum(result(input_ex, poss_combinations_ex, "b", "a")))
 
 def part1_puzzle_input():
     # 8205 too low
@@ -181,10 +180,10 @@ def part1_puzzle_input():
     combinations_with_b_i =["ibb", "iib", "ibi",
                             "bbi", "bib", "bii"]
 
-    puzzle = result(input_, poss_combinations_with_b, "b")
-    puzzle2 = result(input_, poss_combinations_with_i, "i")
-    puzzle3 = result(input_, combinations_with_b_i, "b")
-    puzzle4 = result(input_, combinations_with_b_i, "i")
+    puzzle = result(input_, poss_combinations_with_b, "a", "b")
+    puzzle2 = result(input_, poss_combinations_with_i, "a","i")
+    puzzle3 = result(input_, combinations_with_b_i, "a", "b")
+    puzzle4 = result(input_, combinations_with_b_i, "a", "i")
 
     for elem in puzzle2:
         puzzle.append(elem)
@@ -197,4 +196,4 @@ def part1_puzzle_input():
     # print(len(set(puzzle)))
     print(sum(list(set(puzzle))))
 
-# part1_puzzle_input()
+part1_puzzle_input()
