@@ -1,6 +1,4 @@
-input_="puzzle_input"
-input_ = open(f"day_5/{input_}.txt", "r").read().split()
-# print(input_)
+from string import ascii_lowercase
 
 def num_pressed(num, displayed_value):
     """
@@ -71,15 +69,14 @@ def bksp(displayed_value):
     pushing [bksp] a second time would change the value to 0,
     and pushing [bksp] again would leave the value as 0.
     """
-    return int(str(displayed_value)[:-1]) if int(str(displayed_value)[:-1]) != 0 else 0
+    if int(displayed_value) != 0 and displayed_value > 10 : return int(str(displayed_value)[:-1])
+    else: return 0
 
 def working_program(input_):
     res = []
-
     displayed = 0
     for elem in input_:
         elem = elem.replace("[", "").replace("]", "")
-        # print(elem, end=" — ")
         try:
             if isinstance(int(elem), int):
                 displayed = num_pressed(elem, displayed)
@@ -110,29 +107,94 @@ def working_program(input_):
             res.append(displayed)
     return res
 
-def get_new_input_examples(instr1):
-    return instr1.replace("[","").split("]")[:-1]
+def create_dict_letters(input_):
+    mydict = {}
+    for i, elem in enumerate(input_):
+        mydict[ascii_lowercase[i]] = (elem)
+    return mydict
 
+def combination_with_X(with_b, res, important_letter, mydict, first_to_replace="b"):
+    for elem in with_b:
+        elem = elem.replace(important_letter,"y")
+        elem = elem.replace(first_to_replace,important_letter)
+        elem = elem.replace("y",first_to_replace)
+        un, dos, tres = elem
+        # print(elem, working_program([mydict[un], mydict[dos], mydict[tres]]))
+        res.append(working_program([mydict[un], mydict[dos], mydict[tres]]))
+    return res
 
-instr1 = "[9][oct][bksp]"
-instr2 = "[9][/2][/2]"
-instr3 = "[9][/2]"
-print(working_program(get_new_input_examples(instr1)))
-print(working_program(get_new_input_examples(instr2)))
-print(working_program(get_new_input_examples(instr3)))
+def result(input_, poss_combinations, important_letter):
+    mydict = create_dict_letters(input_)
+    tmp = []
+    for letter in mydict.keys():
+        tmp = combination_with_X(poss_combinations, tmp, important_letter=important_letter, mydict=mydict, first_to_replace=letter)
+    tmp.append(working_program([mydict[important_letter], mydict[important_letter], mydict[important_letter]]))
 
-print()
-instr5 = "[9][oct][/2]"
-print(working_program(get_new_input_examples(instr5)))
+    results = []
+    for elem in tmp:
+        un, deux, trois = elem
+        results.append(un)
+        results.append(deux)
+        results.append(trois)
 
-print()
-instr8 = "[9][*9][bksp]"
-instr9 = "[9]"
-print(working_program(get_new_input_examples(instr8)))
-print(working_program(get_new_input_examples(instr9)))
+    return (list(set(results)))
 
-print()
-instr11 = "[9][oct]"
-instr13 = "[9][oct][oct]"
-print(working_program(get_new_input_examples(instr11)))
-print(working_program(get_new_input_examples(instr13)))
+input_ex ="example"
+input_ex = open(f"day_5/{input_ex}.txt", "r").read().split()
+poss_combinations_ex = ["abb", "abc", "abd",
+                        "abe", "abf", "acb",
+                        "adb", "aeb", "afb",
+                        "aab", "aba"]
+print("example:", sum(result(input_ex, poss_combinations_ex, "a")))
+
+def part1_puzzle_input():
+    # 8205 too low
+    # 10523 "That's not the right answer."
+    # 11411 "That's not the right answer."
+    # 12789 "That's not the right answer."
+
+    input_ ="puzzle_input"
+    input_ = open(f"day_5/{input_}.txt", "r").read().split()
+
+    # Possible combinations on paper for puzzle_input
+    # ["abc","abd","abe",
+    # "abf","abg","abh",
+    # "abi","aba","abb",
+    # "acb","adb","aeb",
+    # "afb","agb","ahb",
+    # "aib", "abb"]
+
+    poss_combinations_with_b = ["bac","bad","bae",
+                                "baf","bag","bah",
+                                "bai","bab","baa",
+                                "bca","bda","bea",
+                                "bfa","bga","bha",
+                                "bia","baa"]
+
+    poss_combinations_with_i = ["ibc","ibd","ibe",
+                                "ibf","ibg","ibh",
+                                "iba","ibi","ibb",
+                                "icb","idb","ieb",
+                                "ifb","igb","ihb",
+                                "iab"]
+
+    combinations_with_b_i =["ibb", "iib", "ibi",
+                            "bbi", "bib", "bii"]
+
+    puzzle = result(input_, poss_combinations_with_b, "b")
+    puzzle2 = result(input_, poss_combinations_with_i, "i")
+    puzzle3 = result(input_, combinations_with_b_i, "b")
+    puzzle4 = result(input_, combinations_with_b_i, "i")
+
+    for elem in puzzle2:
+        puzzle.append(elem)
+    for elem in puzzle3:
+        puzzle.append(elem)
+    for elem in puzzle4:
+        puzzle.append(elem)
+
+    # print(len(puzzle))
+    # print(len(set(puzzle)))
+    print(sum(list(set(puzzle))))
+
+# part1_puzzle_input()
