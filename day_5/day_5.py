@@ -113,41 +113,47 @@ def working_program(input_):
             res.append(displayed)
     return res
 
+def get_new_input_examples(instr1):
+    return instr1.replace("[","").split("]")[:-1]
+
+# Know every single combination of 3 commands possible
+def resultat():
+    first_command = input_[0]
+    res = []
+    for elem in input_:
+        res.append(working_program([first_command,elem,elem]))
+        print(elem, working_program([first_command,elem,elem]))
+
+        res.append(working_program([first_command,elem]))
+        print(elem, working_program([first_command,elem]))
+
+        if first_command == elem:
+            print(elem, working_program([first_command]))
+            res.append(working_program([first_command]))
+        print()
+
+    print(res)
 
 tmp = {}
 for i, elem in enumerate(input_):
     tmp[ascii_lowercase[i]] = (elem)
 
-res = []
+print(tmp)
+
 with_b = ["abb", "abc", "abd", "abe", "abf", "acb", "adb", "aeb", "afb", "aab", "aba"]
+for elem in with_b:
+    un, dos, tres = elem
+    print(elem, working_program([tmp[un], tmp[dos], tmp[tres]]))
 
-def with_y(with_b, res, letter):
-    for elem in with_b:
-        # with c
-        elem = elem.replace(letter,"y")
-        elem = elem.replace("b",letter)
-        elem = elem.replace("y","b")
-        un, dos, tres = elem
-        # print(elem, working_program([tmp[un], tmp[dos], tmp[tres]]))
-        res.append(working_program([tmp[un], tmp[dos], tmp[tres]]))
-    return res
+print()
+with_b = ["abb", "abc", "abd", "abe", "abf", "acb", "adb", "aeb", "afb", "aab", "aba"]
+# because we first iterated over b, and we know want to iterate over c,
+# we want to replace  all b into c letters, but first, we need to have former b letters at their place
+# hence the placeholder y
 
-res = with_y(with_b, res, "a")
-res = with_y(with_b, res, "b")
-res = with_y(with_b, res, "c")
-res = with_y(with_b, res, "d")
-res = with_y(with_b, res, "e")
-res = with_y(with_b, res, "f")
-res.append(working_program([tmp["a"], tmp["a"], tmp["a"]]))
-
-results = []
-for elem in res:
-    un, deux, trois = elem
-    results.append(un)
-    results.append(deux)
-    results.append(trois)
-
-print(len(results))
-print(len(set(results)))
-print(list(set(results)))
-print(sum(list(set(results))))
+for elem in with_b:
+    elem = elem.replace(new_letter_to_try,"y")
+    elem = elem.replace(former_letter_iterated_on,new_letter_to_try)
+    elem = elem.replace("y",former_letter_iterated_on)
+    un, dos, tres = elem
+    print(elem, working_program([tmp[un], tmp[dos], tmp[tres]]))
