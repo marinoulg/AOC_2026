@@ -73,40 +73,46 @@ class Functions():
         if int(displayed_value) != 0 and displayed_value > 10 : return int(str(displayed_value)[:-1])
         else: return 0
 
-def working_program(input_):
-    res = []
-    displayed = 0
-    for elem in input_:
-        elem = elem.replace("[", "").replace("]", "")
-        try:
-            if isinstance(int(elem), int):
-                displayed = Functions().num_pressed(elem, displayed)
+    def working_program(self, input_, print_=False):
+        res = []
+        displayed = 0
+        for elem in input_:
+            elem = elem.replace("[", "").replace("]", "")
+            try:
+                if isinstance(int(elem), int):
+                    displayed = Functions().num_pressed(elem, displayed)
+                    res.append(displayed)
+                    if print_: print((elem, displayed))
+            except ValueError:
+                next
+
+            if elem == "oct":
+                displayed = Functions().oct(displayed)
                 res.append(displayed)
-        except ValueError:
-            next
+                if print_: print((elem, displayed))
 
-        if elem == "oct":
-            displayed = Functions().oct(displayed)
-            res.append(displayed)
+            elif elem == "bksp":
+                displayed = Functions().bksp(displayed)
+                res.append(displayed)
+                if print_: print((elem, displayed))
 
-        elif elem == "bksp":
-            displayed = Functions().bksp(displayed)
-            res.append(displayed)
+            elif elem.startswith("/"):
+                num = int(elem.split("/")[1])
+                displayed = Functions().divides_num(num, displayed)
+                res.append(displayed)
+                if print_: print((elem, displayed))
 
-        elif elem.startswith("/"):
-            num = int(elem.split("/")[1])
-            displayed = Functions().divides_num(num, displayed)
-            res.append(displayed)
+            elif elem.startswith("*"):
+                num = int(elem.split("*")[1])
+                displayed = Functions().multiply_num(num, displayed)
+                res.append(displayed)
+                if print_: print((elem, displayed))
 
-        elif elem.startswith("*"):
-            num = int(elem.split("*")[1])
-            displayed = Functions().multiply_num(num, displayed)
-            res.append(displayed)
-
-        elif "->" in elem:
-            displayed = Functions().replace_A_by_B(elem, displayed)
-            res.append(displayed)
-    return res
+            elif "->" in elem:
+                displayed = Functions().replace_A_by_B(elem, displayed)
+                res.append(displayed)
+                if print_: print((elem, displayed))
+        return res
 
 def create_dict_letters(input_):
     mydict = {}
@@ -114,15 +120,15 @@ def create_dict_letters(input_):
         mydict[ascii_lowercase[i]] = (elem)
     return mydict
 
-def with_y(with_b, res, letter, mydict, print_=False):
+def possible_combs(with_b, res, letter, mydict, print_=False):
     for elem in with_b:
         # with c
         elem = elem.replace(letter,"y")
         elem = elem.replace("b",letter)
         elem = elem.replace("y","b")
         un, dos, tres = elem
-        if print_: print(elem, working_program([mydict[un], mydict[dos], mydict[tres]]))
-        res.append(working_program([mydict[un], mydict[dos], mydict[tres]]))
+        if print_: print(elem, Functions().working_program([mydict[un], mydict[dos], mydict[tres]]))
+        res.append(Functions().working_program([mydict[un], mydict[dos], mydict[tres]]))
     return res
 
 def tmp_for_1_step(input_, poss_combinations_, important_letter, print_=False):
@@ -130,25 +136,20 @@ def tmp_for_1_step(input_, poss_combinations_, important_letter, print_=False):
         important_letters = []
         for letter in mydict:
             try:
-                if isinstance(int(mydict[letter].replace("[", "").replace("]", "")), int):
-                    important_letters.append(letter)
-            except ValueError:
-                next
-
+                if isinstance(int(mydict[letter].replace("[", "").replace("]", "")), int): important_letters.append(letter)
+            except ValueError: next
 
         poped = input_.pop(0)
         input_.append(poped)
         mydict = create_dict_letters(input_)
-
         if print_: print(input_, end=" — ")
 
         res = []
-        for i, letter_to_test_out in enumerate(ascii_lowercase[:len(mydict)]):
-            # print(letter_to_test_out, end=": ")
-            res = with_y(poss_combinations_, res, letter_to_test_out, mydict, print_=print_)
+        for letter_to_test_out in (ascii_lowercase[:len(mydict)]):
+            res = possible_combs(poss_combinations_, res, letter_to_test_out, mydict, print_=print_)
 
-        res.append(working_program([mydict[important_letter], mydict[important_letter], mydict[important_letter]]))
-        if print_: print(important_letter, working_program([mydict[important_letter], mydict[important_letter], mydict[important_letter]]))
+        res.append(Functions().working_program([mydict[important_letter], mydict[important_letter], mydict[important_letter]]))
+        if print_: print(important_letter, Functions().working_program([mydict[important_letter], mydict[important_letter], mydict[important_letter]]))
 
         results = []
         for elem in res:
@@ -164,19 +165,40 @@ def tmp_for_1_step(input_, poss_combinations_, important_letter, print_=False):
 
         return res, input_, list(set(results))
 
-def get_poss_combinations(input_name):
+def get_poss_combinations(input_name, part1=True, part2=False):
     if input_name == "example":
-        poss_combinations = ["aba","abb","abc",
-                             "abd","abe","abf",
+        if part1: poss_combinations = ["aba","abb","abc",
+                                       "abd","abe","abf",
 
-                              "aaa", "aab", "aac",
-                              "aad","aae", "aaf",
+                                       "aaa", "aab", "aac",
+                                       "aad","aae", "aaf",
 
-                              "aab", "abb", "acb",
-                              "adb","aeb","afb"]
+                                       "aab", "abb", "acb",
+                                       "adb","aeb","afb"]
+        else:
+            poss_combinations = ["aba","abb","abc",
+                                 "abd","abe","abf",
+                                 "aaa", "aab", "aac",
+                                 "aad","aae", "aaf",
+                                 "aab", "abb", "acb",
+                                 "adb","aeb","afb",
+
+                                 "abaa", "abab", "abac",
+                                 "abad", "abae", "abaf",
+                                 "abaa", "abba", "abca",
+                                 "abda", "abea", "abfa",
+                                 "aaba", "aabb", "aabc",
+                                 "aabd", "aabe", "aabf"
+                                 "aaba", "aabb", "aabc",
+                                 "aabd", "aabe", "aabf"
+
+                                 ]
+
+
+
 
     elif input_name == "puzzle_input":
-        poss_combinations = ["aba","abb","abc",
+        if part1: poss_combinations = ["aba","abb","abc",
                              "abd","abe","abf",
                              "abg","abh", "abi",
 
@@ -187,11 +209,13 @@ def get_poss_combinations(input_name):
                              "aab", "abb", "acb",
                              "adb","aeb","afb",
                              "agb","ahb","aib"]
+
+
+
     return poss_combinations
 
-
-def result(input_name, print_=False):
-    poss_combinations = get_poss_combinations(input_name)
+def result_part1(input_name, print_=False, part1=True, part2=False):
+    poss_combinations = get_poss_combinations(input_name, part1, part2)
     input_ = open(f"day_5/{input_name}.txt", "r").read().split()
     important_letter = "a"
 
@@ -213,6 +237,9 @@ def result(input_name, print_=False):
     print(sum(res))
     return res
 
-result(input_name="puzzle_input", print_=False)
-result(input_name="example", print_=False)
+result_part1(input_name="puzzle_input", print_=False)
+result_part1(input_name="example", print_=False, part1=True)
 
+# ----- Part 2 -----
+input_ = open(f"day_5/example.txt", "r").read().split()
+print(Functions().working_program(input_, print_=True))
