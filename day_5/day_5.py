@@ -1,9 +1,5 @@
 from string import ascii_lowercase
 
-input_="example"
-input_ = open(f"day_5/{input_}.txt", "r").read().split()
-# print(input_)
-
 def num_pressed(num, displayed_value):
     """
     [A]: When pressed, appends A to the displayed value.
@@ -78,11 +74,9 @@ def bksp(displayed_value):
 
 def working_program(input_):
     res = []
-
     displayed = 0
     for elem in input_:
         elem = elem.replace("[", "").replace("]", "")
-        # print(elem, end=" — ")
         try:
             if isinstance(int(elem), int):
                 displayed = num_pressed(elem, displayed)
@@ -113,47 +107,172 @@ def working_program(input_):
             res.append(displayed)
     return res
 
-def get_new_input_examples(instr1):
-    return instr1.replace("[","").split("]")[:-1]
+def create_dict_letterrs(input_):
+    mydict = {}
+    for i, elem in enumerate(input_):
+        mydict[ascii_lowercase[i]] = (elem)
+    return mydict
 
-# Know every single combination of 3 commands possible
-def resultat():
-    first_command = input_[0]
-    res = []
-    for elem in input_:
-        res.append(working_program([first_command,elem,elem]))
-        print(elem, working_program([first_command,elem,elem]))
+def combination_with_X(with_b, res, new_letter_to_try, mydict, former_letter_iterated_on):
 
-        res.append(working_program([first_command,elem]))
-        print(elem, working_program([first_command,elem]))
+    # with_b = ["abb", "abc", "abd",
+                # "abe", "abf", "acb", "adb",
+                # "aeb", "afb", "aab", "aba"]
+    # because we first iterated over b, and we know want to iterate over c,
+    # we want to replace  all b into c letters, but first, we need to have former b letters at their place
+    # hence the placeholder y
 
-        if first_command == elem:
-            print(elem, working_program([first_command]))
-            res.append(working_program([first_command]))
-        print()
+    for elem in with_b:
+        elem = elem.replace(new_letter_to_try,"y")
+        elem = elem.replace(former_letter_iterated_on,new_letter_to_try)
+        elem = elem.replace("y",former_letter_iterated_on)
+        un, dos, tres = elem
+        # print(elem, working_program([mydict[un], mydict[dos], mydict[tres]]))
+        res.append(working_program([mydict[un], mydict[dos], mydict[tres]]))
+        former_letter_iterated_on = new_letter_to_try
+    return res, former_letter_iterated_on
 
-    print(res)
+def with_y(with_b, res, letter):
+    for elem in with_b:
+        # with c
+        elem = elem.replace(letter,"y")
+        elem = elem.replace("b",letter)
+        elem = elem.replace("y","b")
+        un, dos, tres = elem
+        # print(elem, working_program([tmp[un], tmp[dos], tmp[tres]]))
+        res.append(working_program([tmp[un], tmp[dos], tmp[tres]]))
+    return res
 
-tmp = {}
-for i, elem in enumerate(input_):
-    tmp[ascii_lowercase[i]] = (elem)
+def result(input_, poss_combinations, important_letter):
+    mydict = create_dict_letterrs(input_)
+    tmp = []
+    former_letter_iterated_on = list(mydict.keys())[0]
+    for letter in mydict.keys():
+        tmp, former_letter_iterated_on = combination_with_X(with_b=poss_combinations, res=tmp,
+                                                            new_letter_to_try=letter, mydict=mydict,
+                                                            former_letter_iterated_on=former_letter_iterated_on)
+    tmp.append(working_program([mydict[important_letter], mydict[important_letter], mydict[important_letter]]))
 
-print(tmp)
+    results = []
+    for elem in tmp:
+        un, deux, trois = elem
+        results.append(un)
+        results.append(deux)
+        results.append(trois)
 
-with_b = ["abb", "abc", "abd", "abe", "abf", "acb", "adb", "aeb", "afb", "aab", "aba"]
-for elem in with_b:
-    un, dos, tres = elem
-    print(elem, working_program([tmp[un], tmp[dos], tmp[tres]]))
+    return (list(set(results)))
 
+input_ex ="example"
+input_ex = open(f"day_5/{input_ex}.txt", "r").read().split()
+poss_combinations_ex = ["abb", "abc", "abd", "abe", "abf", "acb", "adb", "aeb", "afb", "aab", "aba"]
+# print("example:", sum(result(input_ex, poss_combinations_ex,"a")))
+important_letter = "a"
+
+tmp = create_dict_letterrs(input_ex)
+
+res = []
+res = with_y(poss_combinations_ex, res, "a")
+res = with_y(poss_combinations_ex, res, "b")
+res = with_y(poss_combinations_ex, res, "c")
+res = with_y(poss_combinations_ex, res, "d")
+res = with_y(poss_combinations_ex, res, "e")
+res = with_y(poss_combinations_ex, res, "f")
+res.append(working_program([tmp[important_letter], tmp[important_letter], tmp[important_letter]]))
+
+results = []
+for elem in res:
+    un, deux, trois = elem
+    results.append(un)
+    results.append(deux)
+    results.append(trois)
+
+print(len(results))
+print(len(set(results)))
+print(list(set(results)))
+print(sum(list(set(results))))
+
+
+# ----------- retracer l'étape d'avant -----------
 print()
 with_b = ["abb", "abc", "abd", "abe", "abf", "acb", "adb", "aeb", "afb", "aab", "aba"]
 # because we first iterated over b, and we know want to iterate over c,
 # we want to replace  all b into c letters, but first, we need to have former b letters at their place
 # hence the placeholder y
 
-for elem in with_b:
-    elem = elem.replace(new_letter_to_try,"y")
-    elem = elem.replace(former_letter_iterated_on,new_letter_to_try)
-    elem = elem.replace("y",former_letter_iterated_on)
+res = []
+# original version of poss_combinations_ex
+for elem in poss_combinations_ex:
     un, dos, tres = elem
-    print(elem, working_program([tmp[un], tmp[dos], tmp[tres]]))
+    res.append(working_program([tmp[un], tmp[dos], tmp[tres]]))
+
+former_letter_iterated_on = "b"
+for new_letter_to_try in tmp.keys():
+    for elem in with_b:
+        elem = elem.replace(new_letter_to_try,"y")
+        elem = elem.replace(former_letter_iterated_on,new_letter_to_try)
+        elem = elem.replace("y",former_letter_iterated_on)
+        un, dos, tres = elem
+        res.append(working_program([tmp[un], tmp[dos], tmp[tres]]))
+    former_letter_iterated_on = new_letter_to_try
+
+results = []
+for elem in res:
+    un, deux, trois = elem
+    results.append(un)
+    results.append(deux)
+    results.append(trois)
+
+print(sum(list(set(results))))
+
+# print(res)
+def part1_puzzle_input():
+    # 8205 too low
+    # 10523 "That's not the right answer."
+    # 11411 "That's not the right answer."
+    # 12789 "That's not the right answer."
+
+    input_ ="puzzle_input"
+    input_ = open(f"day_5/{input_}.txt", "r").read().split()
+
+    # Possible combinations on paper for puzzle_input
+    # ["abc","abd","abe",
+    # "abf","abg","abh",
+    # "abi","aba","abb",
+    # "acb","adb","aeb",
+    # "afb","agb","ahb",
+    # "aib", "abb"]
+
+    poss_combinations_with_b = ["bac","bad","bae",
+                                "baf","bag","bah",
+                                "bai","bab","baa",
+                                "bca","bda","bea",
+                                "bfa","bga","bha",
+                                "bia","baa"]
+
+    poss_combinations_with_i = ["ibc","ibd","ibe",
+                                "ibf","ibg","ibh",
+                                "iba","ibi","ibb",
+                                "icb","idb","ieb",
+                                "ifb","igb","ihb",
+                                "iab"]
+
+    combinations_with_b_i =["ibb", "iib", "ibi",
+                            "bbi", "bib", "bii"]
+
+    puzzle = result(input_, poss_combinations_with_b, "a", "b")
+    puzzle2 = result(input_, poss_combinations_with_i, "a","i")
+    puzzle3 = result(input_, combinations_with_b_i, "a", "b")
+    puzzle4 = result(input_, combinations_with_b_i, "a", "i")
+
+    for elem in puzzle2:
+        puzzle.append(elem)
+    for elem in puzzle3:
+        puzzle.append(elem)
+    for elem in puzzle4:
+        puzzle.append(elem)
+
+    # print(len(puzzle))
+    # print(len(set(puzzle)))
+    print(sum(list(set(puzzle))))
+
+# part1_puzzle_input()
