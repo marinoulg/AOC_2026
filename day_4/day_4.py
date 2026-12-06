@@ -340,6 +340,14 @@ def first_part(input_, testdict2):
                             # print((elem_og, sequence))
                             sequences.append((elem_og, sequence))
                             to_pop.append(_)
+            # ?r???v?
+            # ??o???y
+            # elif elem[0] == "?" and
+
+
+
+
+
                     # elif len(set(elem))==3 and elem[-2] != "?":
                     #     sequence = elem[-2] + elem[-1]*4
                     #     print((elem_og, sequence))
