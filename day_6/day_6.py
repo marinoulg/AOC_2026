@@ -78,8 +78,6 @@ def first_two_rows(mydict, grid, a, b, len_of_side_of_my_square):
 
 # slowly implementing res
 mydict = create_dict(input_, reverse=True)
-# counts_mydict = count_occurrences_per_key_in_mydict(mydict)
-
 edges_of_my_squares = []
 for elem in mydict:
     if len(mydict[elem]) == 2: edges_of_my_squares.append(elem)
@@ -96,94 +94,421 @@ a, b = 1,0
 first_two_rows(mydict, grid, a, b, len_of_side_of_my_square)
 fill_in_square(grid, mydict, grid[a-1][b], grid[a][b+1], first_edge=grid[a-1][b+1], pos_first_edge=(a-1,b+1), in_square=False) #(1,2)
 
-a,b = 0,1
-while a != len_of_side_of_my_square-1:
-    fill_in_square(grid, mydict, grid[a+1][b], grid[a][b+1], first_edge=grid[a][b], pos_first_edge=(a,b), in_square=True)
-    a += 1
+def one_round_more(a,b, grid, mydict, len_of_side_of_my_square):
+    while a != len_of_side_of_my_square-1:
+        fill_in_square(grid, mydict, grid[a+1][b], grid[a][b+1], first_edge=grid[a][b], pos_first_edge=(a,b), in_square=True)
+        a += 1
 
 a,b = 0,1
-fill_in_square(grid, mydict, grid[a][b], grid[a][2*b-1], first_edge=grid[a][b+1], pos_first_edge=(a,b+1), in_square=False)
-# b += 1
+one_round_more(a,b, grid, mydict, len_of_side_of_my_square)
+fill_in_square(grid, mydict, grid[a][b], grid[a][b], first_edge=grid[a][b+1], pos_first_edge=(a,b+1), in_square=False)
 
 a,b = 0,2
-while a != len_of_side_of_my_square-1:
-    fill_in_square(grid, mydict, grid[a+1][b], grid[a][b+1], first_edge=grid[a][b], pos_first_edge=(a,b), in_square=True)
-    a += 1
-
-a,b = 0,2
-fill_in_square(grid, mydict, grid[a][b], grid[a+1][2*b-1], first_edge=grid[a][b+1], pos_first_edge=(a,b+1), in_square=False)
+one_round_more(a,b, grid, mydict, len_of_side_of_my_square)
+fill_in_square(grid, mydict, grid[a+1][b+1], grid[a][b], first_edge=grid[a][b+1], pos_first_edge=(a,b+1), in_square=False)
 
 a,b = 0,3
-while a != len_of_side_of_my_square-1:
-    fill_in_square(grid, mydict, grid[a+1][b], grid[a][b+1], first_edge=grid[a][b], pos_first_edge=(a,b), in_square=True)
-    a += 1
-
-a,b = 0,3
-fill_in_square(grid, mydict, grid[a][b], grid[a+1][2*b-1], first_edge=grid[a][b+1], pos_first_edge=(a,b+1), in_square=False)
+one_round_more(a,b, grid, mydict, len_of_side_of_my_square)
+fill_in_square(grid, mydict, grid[a+2][b+1], grid[a][b], first_edge=grid[a][b+1], pos_first_edge=(a,b+1), in_square=False)
 
 a,b = 0,4
-while a != len_of_side_of_my_square-1:
-    fill_in_square(grid, mydict, grid[a+1][b], grid[a][b+1], first_edge=grid[a][b], pos_first_edge=(a,b), in_square=True)
-    a += 1
+one_round_more(a,b, grid, mydict, len_of_side_of_my_square)
+fill_in_square(grid, mydict, grid[a+1][b+1], grid[a][b], first_edge=grid[a][b+1], pos_first_edge=(a,b+1), in_square=False)
 
-a,b = 0,4
-fill_in_square(grid, mydict, grid[a][b], grid[a+1][2*b-1], first_edge=grid[a][b+1], pos_first_edge=(a,b+1), in_square=False)
+a,b = 0,5
+one_round_more(a,b, grid, mydict, len_of_side_of_my_square)
+fill_in_square(grid, mydict, grid[a+1][b+1], grid[a][b], first_edge=grid[a][b+1], pos_first_edge=(a,b+1), in_square=False)
 
+a,b = 0,6
+one_round_more(a,b, grid, mydict, len_of_side_of_my_square)
+fill_in_square(grid, mydict, grid[a+1][b+1], grid[a][b], first_edge=grid[a][b+1], pos_first_edge=(a,b+1), in_square=False)
 
+a,b = 0,7
+one_round_more(a,b, grid, mydict, len_of_side_of_my_square)
+fill_in_square(grid, mydict, grid[a+1][b+1], grid[a][b], first_edge=grid[a][b+1], pos_first_edge=(a,b+1), in_square=False)
 
+a,b = 0,8
+one_round_more(a,b, grid, mydict, len_of_side_of_my_square)
+fill_in_square(grid, mydict, grid[a+1][b+1], grid[a][b], first_edge=grid[a][b+1], pos_first_edge=(a,b+1), in_square=False)
 
+# ------
+a,b = 0,9
+fill_in_square(grid, mydict, grid[a+1][b], grid[a][b+1], first_edge=grid[a][b], pos_first_edge=(a,b), in_square=True)
 
+a = 2
+for a in range(2,len_of_side_of_my_square-1):
+    fill_in_square(grid, mydict, grid[a][b], grid[a-1][b+1], first_edge=grid[a-1][b], pos_first_edge=(a-1,b), in_square=True)
+    a+=1
 
+a,b = 0,10
+fill_in_square(grid, mydict, grid[a+1][b], grid[a][b-1], first_edge=grid[a][b], pos_first_edge=(a,b), in_square=False)
 
+# -------------
+a,b = 0,10
+fill_in_square(grid, mydict, grid[a+1][b], grid[a][b+1], first_edge=grid[a][b], pos_first_edge=(a,b), in_square=True)
 
-# fill_in_square(grid, mydict, grid[a+1][b], grid[a][b+1], first_edge=grid[a][b], pos_first_edge=(a,b), in_square=True)
-# a += 1
-# fill_in_square(grid, mydict, grid[a+1][b], grid[a][b+1], first_edge=grid[a][b], pos_first_edge=(a,b), in_square=True)
-# a += 1
-# fill_in_square(grid, mydict, grid[a+1][b], grid[a][b+1], first_edge=grid[a][b], pos_first_edge=(a,b), in_square=True)
-# a += 1
-# fill_in_square(grid, mydict, grid[a+1][b], grid[a][b+1], first_edge=grid[a][b], pos_first_edge=(a,b), in_square=True)
-# a, b = 1,1
-# while a != len_of_side_of_my_square-1:
-#     fill_in_square(mydict, grid[b+a-1][b], grid[a][b+1], first_edge=grid[a][b], pos_first_edge=(a,b), in_square=False, going_down=True)
-#     fill_in_square(mydict, a=grid[a+1][b], b=grid[a][b+1], first_edge=grid[a][b], pos_first_edge=(a,b), in_square=True)
-#     a+=1
+a = 2
+for a in range(2,len_of_side_of_my_square-1):
+    fill_in_square(grid, mydict, grid[a][b], grid[a-1][b+1], first_edge=grid[a-1][b], pos_first_edge=(a-1,b), in_square=True)
+    a+=1
 
-# a, b = 1,0
-# res2 = fill_in_square(mydict, grid[a-1][b], grid[a][b+1], first_edge=grid[a-1][b+1], pos_first_edge=(a-1,b+1), in_square=False) #(1,2)
-# b += 1
+a,b = 0,11
+fill_in_square(grid, mydict, grid[a+1][b], grid[a][b-1], first_edge=grid[a][b], pos_first_edge=(a,b), in_square=False)
 
-# while a != len_of_side_of_my_square-1:
-#     elem = fill_in_square(mydict, grid[b+a-1][b], grid[a][b+1], first_edge=grid[a][b], pos_first_edge=(a,b), in_square=False, going_down=True)
-#     elem = fill_in_square(mydict, a=grid[a+1][b], b=grid[a][b+1], first_edge=grid[a][b], pos_first_edge=(a,b), in_square=True)
-#     a+=1
+# -------------
+a,b = 0,11
+fill_in_square(grid, mydict, grid[a+1][b], grid[a][b+1], first_edge=grid[a][b], pos_first_edge=(a,b), in_square=True)
 
+a = 2
+for a in range(2,len_of_side_of_my_square-1):
+    fill_in_square(grid, mydict, grid[a][b], grid[a-1][b+1], first_edge=grid[a-1][b], pos_first_edge=(a-1,b), in_square=True)
+    a+=1
 
+a,b = 0,12
+fill_in_square(grid, mydict, grid[a+1][b], grid[a][b-1], first_edge=grid[a][b], pos_first_edge=(a,b), in_square=False)
+# -------------
+a,b = 0,12
+fill_in_square(grid, mydict, grid[a+1][b], grid[a][b+1], first_edge=grid[a][b], pos_first_edge=(a,b), in_square=True)
+
+a = 2
+for a in range(2,len_of_side_of_my_square-1):
+    fill_in_square(grid, mydict, grid[a][b], grid[a-1][b+1], first_edge=grid[a-1][b], pos_first_edge=(a-1,b), in_square=True)
+    a+=1
+
+a,b = 0,13
+fill_in_square(grid, mydict, grid[a+1][b], grid[a][b-1], first_edge=grid[a][b], pos_first_edge=(a,b), in_square=False)
+
+# -------------
+a,b = 0,13
+fill_in_square(grid, mydict, grid[a+1][b], grid[a][b+1], first_edge=grid[a][b], pos_first_edge=(a,b), in_square=True)
+
+a = 2
+for a in range(2,len_of_side_of_my_square-1):
+    fill_in_square(grid, mydict, grid[a][b], grid[a-1][b+1], first_edge=grid[a-1][b], pos_first_edge=(a-1,b), in_square=True)
+    a+=1
+
+a,b = 0,14
+fill_in_square(grid, mydict, grid[a+1][b], grid[a][b-1], first_edge=grid[a][b], pos_first_edge=(a,b), in_square=False)
+
+# -------------
+a,b = 0,14
+fill_in_square(grid, mydict, grid[a+1][b], grid[a][b+1], first_edge=grid[a][b], pos_first_edge=(a,b), in_square=True)
+
+a = 2
+for a in range(2,len_of_side_of_my_square-1):
+    fill_in_square(grid, mydict, grid[a][b], grid[a-1][b+1], first_edge=grid[a-1][b], pos_first_edge=(a-1,b), in_square=True)
+    a+=1
+
+a,b = 0,15
+fill_in_square(grid, mydict, grid[a+1][b], grid[a][b-1], first_edge=grid[a][b], pos_first_edge=(a,b), in_square=False)
+
+# -------------
+a,b = 0,15
+fill_in_square(grid, mydict, grid[a+1][b], grid[a][b+1], first_edge=grid[a][b], pos_first_edge=(a,b), in_square=True)
+
+a = 2
+for a in range(2,len_of_side_of_my_square-1):
+    fill_in_square(grid, mydict, grid[a][b], grid[a-1][b+1], first_edge=grid[a-1][b], pos_first_edge=(a-1,b), in_square=True)
+    a+=1
+
+a,b = 0,16
+fill_in_square(grid, mydict, grid[a+1][b], grid[a][b-1], first_edge=grid[a][b], pos_first_edge=(a,b), in_square=False)
+
+# -------------
+a,b = 0,16
+fill_in_square(grid, mydict, grid[a+1][b], grid[a][b+1], first_edge=grid[a][b], pos_first_edge=(a,b), in_square=True)
+
+a = 2
+for a in range(2,len_of_side_of_my_square-1):
+    fill_in_square(grid, mydict, grid[a][b], grid[a-1][b+1], first_edge=grid[a-1][b], pos_first_edge=(a-1,b), in_square=True)
+    a+=1
+
+a,b = 0,17
+fill_in_square(grid, mydict, grid[a+1][b], grid[a][b-1], first_edge=grid[a][b], pos_first_edge=(a,b), in_square=False)
+
+# -------------
+a,b = 0,17
+fill_in_square(grid, mydict, grid[a+1][b], grid[a][b+1], first_edge=grid[a][b], pos_first_edge=(a,b), in_square=True)
+
+a = 2
+for a in range(2,len_of_side_of_my_square-1):
+    fill_in_square(grid, mydict, grid[a][b], grid[a-1][b+1], first_edge=grid[a-1][b], pos_first_edge=(a-1,b), in_square=True)
+    a+=1
+
+a,b = 0,18
+fill_in_square(grid, mydict, grid[a+1][b], grid[a][b-1], first_edge=grid[a][b], pos_first_edge=(a,b), in_square=False)
+
+# -------------
+a,b = 0,18
+fill_in_square(grid, mydict, grid[a+1][b], grid[a][b+1], first_edge=grid[a][b], pos_first_edge=(a,b), in_square=True)
+
+a = 2
+for a in range(2,len_of_side_of_my_square-1):
+    fill_in_square(grid, mydict, grid[a][b], grid[a-1][b+1], first_edge=grid[a-1][b], pos_first_edge=(a-1,b), in_square=True)
+    a+=1
+
+a,b = 0,19
+fill_in_square(grid, mydict, grid[a+1][b], grid[a][b-1], first_edge=grid[a][b], pos_first_edge=(a,b), in_square=False)
+
+# -------------
+a,b = 0,19
+fill_in_square(grid, mydict, grid[a+1][b], grid[a][b+1], first_edge=grid[a][b], pos_first_edge=(a,b), in_square=True)
+
+a = 2
+for a in range(2,len_of_side_of_my_square-1):
+    fill_in_square(grid, mydict, grid[a][b], grid[a-1][b+1], first_edge=grid[a-1][b], pos_first_edge=(a-1,b), in_square=True)
+    a+=1
+
+a,b = 0,20
+fill_in_square(grid, mydict, grid[a+1][b], grid[a][b-1], first_edge=grid[a][b], pos_first_edge=(a,b), in_square=False)
+
+# -------------
+a,b = 0,20
+fill_in_square(grid, mydict, grid[a+1][b], grid[a][b+1], first_edge=grid[a][b], pos_first_edge=(a,b), in_square=True)
+
+a = 2
+for a in range(2,len_of_side_of_my_square-1):
+    fill_in_square(grid, mydict, grid[a][b], grid[a-1][b+1], first_edge=grid[a-1][b], pos_first_edge=(a-1,b), in_square=True)
+    a+=1
+
+a,b = 0,21
+fill_in_square(grid, mydict, grid[a+1][b], grid[a][b-1], first_edge=grid[a][b], pos_first_edge=(a,b), in_square=False)
+
+# -------------
+a,b = 0,21
+fill_in_square(grid, mydict, grid[a+1][b], grid[a][b+1], first_edge=grid[a][b], pos_first_edge=(a,b), in_square=True)
+
+a = 2
+for a in range(2,len_of_side_of_my_square-1):
+    fill_in_square(grid, mydict, grid[a][b], grid[a-1][b+1], first_edge=grid[a-1][b], pos_first_edge=(a-1,b), in_square=True)
+    a+=1
+
+a,b = 0,22
+fill_in_square(grid, mydict, grid[a+1][b], grid[a][b-1], first_edge=grid[a][b], pos_first_edge=(a,b), in_square=False)
+
+# -------------
+a,b = 0,22
+fill_in_square(grid, mydict, grid[a+1][b], grid[a][b+1], first_edge=grid[a][b], pos_first_edge=(a,b), in_square=True)
+
+a = 2
+for a in range(2,len_of_side_of_my_square-1):
+    fill_in_square(grid, mydict, grid[a][b], grid[a-1][b+1], first_edge=grid[a-1][b], pos_first_edge=(a-1,b), in_square=True)
+    a+=1
+
+a,b = 0,23
+fill_in_square(grid, mydict, grid[a+1][b], grid[a][b-1], first_edge=grid[a][b], pos_first_edge=(a,b), in_square=False)
+
+# -------------
+a,b = 0,23
+fill_in_square(grid, mydict, grid[a+1][b], grid[a][b+1], first_edge=grid[a][b], pos_first_edge=(a,b), in_square=True)
+
+a = 2
+for a in range(2,len_of_side_of_my_square-1):
+    fill_in_square(grid, mydict, grid[a][b], grid[a-1][b+1], first_edge=grid[a-1][b], pos_first_edge=(a-1,b), in_square=True)
+    a+=1
+
+a,b = 0,24
+fill_in_square(grid, mydict, grid[a+1][b], grid[a][b-1], first_edge=grid[a][b], pos_first_edge=(a,b), in_square=False)
+
+# -------------
+a,b = 0,24
+fill_in_square(grid, mydict, grid[a+1][b], grid[a][b+1], first_edge=grid[a][b], pos_first_edge=(a,b), in_square=True)
+
+a = 2
+for a in range(2,len_of_side_of_my_square-1):
+    fill_in_square(grid, mydict, grid[a][b], grid[a-1][b+1], first_edge=grid[a-1][b], pos_first_edge=(a-1,b), in_square=True)
+    a+=1
+
+a,b = 0,25
+fill_in_square(grid, mydict, grid[a+1][b], grid[a][b-1], first_edge=grid[a][b], pos_first_edge=(a,b), in_square=False)
+
+# -------------
+a,b = 0,25
+fill_in_square(grid, mydict, grid[a+1][b], grid[a][b+1], first_edge=grid[a][b], pos_first_edge=(a,b), in_square=True)
+
+a = 2
+for a in range(2,len_of_side_of_my_square-1):
+    fill_in_square(grid, mydict, grid[a][b], grid[a-1][b+1], first_edge=grid[a-1][b], pos_first_edge=(a-1,b), in_square=True)
+    a+=1
+
+a,b = 0,26
+fill_in_square(grid, mydict, grid[a+1][b], grid[a][b-1], first_edge=grid[a][b], pos_first_edge=(a,b), in_square=False)
+
+# -------------
+a,b = 0,26
+fill_in_square(grid, mydict, grid[a+1][b], grid[a][b+1], first_edge=grid[a][b], pos_first_edge=(a,b), in_square=True)
+
+a = 2
+for a in range(2,len_of_side_of_my_square-1):
+    fill_in_square(grid, mydict, grid[a][b], grid[a-1][b+1], first_edge=grid[a-1][b], pos_first_edge=(a-1,b), in_square=True)
+    a+=1
+
+a,b = 0,27
+fill_in_square(grid, mydict, grid[a+1][b], grid[a][b-1], first_edge=grid[a][b], pos_first_edge=(a,b), in_square=False)
+
+# -------------
+a,b = 0,27
+fill_in_square(grid, mydict, grid[a+1][b], grid[a][b+1], first_edge=grid[a][b], pos_first_edge=(a,b), in_square=True)
+
+a = 2
+for a in range(2,len_of_side_of_my_square-1):
+    fill_in_square(grid, mydict, grid[a][b], grid[a-1][b+1], first_edge=grid[a-1][b], pos_first_edge=(a-1,b), in_square=True)
+    a+=1
+
+a,b = 0,28
+fill_in_square(grid, mydict, grid[a+1][b], grid[a][b-1], first_edge=grid[a][b], pos_first_edge=(a,b), in_square=False)
+
+# -------------
+a,b = 0,28
+fill_in_square(grid, mydict, grid[a+1][b], grid[a][b+1], first_edge=grid[a][b], pos_first_edge=(a,b), in_square=True)
+
+a = 2
+for a in range(2,len_of_side_of_my_square-1):
+    fill_in_square(grid, mydict, grid[a][b], grid[a-1][b+1], first_edge=grid[a-1][b], pos_first_edge=(a-1,b), in_square=True)
+    a+=1
+
+a,b = 0,29
+fill_in_square(grid, mydict, grid[a+1][b], grid[a][b-1], first_edge=grid[a][b], pos_first_edge=(a,b), in_square=False)
+
+# -------------
+a,b = 0,29
+fill_in_square(grid, mydict, grid[a+1][b], grid[a][b+1], first_edge=grid[a][b], pos_first_edge=(a,b), in_square=True)
+
+a = 2
+for a in range(2,len_of_side_of_my_square-1):
+    fill_in_square(grid, mydict, grid[a][b], grid[a-1][b+1], first_edge=grid[a-1][b], pos_first_edge=(a-1,b), in_square=True)
+    a+=1
+
+a,b = 0,30
+fill_in_square(grid, mydict, grid[a+1][b], grid[a][b-1], first_edge=grid[a][b], pos_first_edge=(a,b), in_square=False)
+
+# -------------
+a,b = 0,30
+fill_in_square(grid, mydict, grid[a+1][b], grid[a][b+1], first_edge=grid[a][b], pos_first_edge=(a,b), in_square=True)
+
+a = 2
+for a in range(2,len_of_side_of_my_square-1):
+    fill_in_square(grid, mydict, grid[a][b], grid[a-1][b+1], first_edge=grid[a-1][b], pos_first_edge=(a-1,b), in_square=True)
+    a+=1
+
+a,b = 0,31
+fill_in_square(grid, mydict, grid[a+1][b], grid[a][b-1], first_edge=grid[a][b], pos_first_edge=(a,b), in_square=False)
+
+# -------------
+a,b = 0,31
+fill_in_square(grid, mydict, grid[a+1][b], grid[a][b+1], first_edge=grid[a][b], pos_first_edge=(a,b), in_square=True)
+
+a = 2
+for a in range(2,len_of_side_of_my_square-1):
+    fill_in_square(grid, mydict, grid[a][b], grid[a-1][b+1], first_edge=grid[a-1][b], pos_first_edge=(a-1,b), in_square=True)
+    a+=1
+
+a,b = 0,32
+fill_in_square(grid, mydict, grid[a+1][b], grid[a][b-1], first_edge=grid[a][b], pos_first_edge=(a,b), in_square=False)
+
+# -------------
+a,b = 0,32
+fill_in_square(grid, mydict, grid[a+1][b], grid[a][b+1], first_edge=grid[a][b], pos_first_edge=(a,b), in_square=True)
+
+a = 2
+for a in range(2,len_of_side_of_my_square-1):
+    fill_in_square(grid, mydict, grid[a][b], grid[a-1][b+1], first_edge=grid[a-1][b], pos_first_edge=(a-1,b), in_square=True)
+    a+=1
+
+a,b = 0,33
+fill_in_square(grid, mydict, grid[a+1][b], grid[a][b-1], first_edge=grid[a][b], pos_first_edge=(a,b), in_square=False)
+
+# -------------
+a,b = 0,33
+fill_in_square(grid, mydict, grid[a+1][b], grid[a][b+1], first_edge=grid[a][b], pos_first_edge=(a,b), in_square=True)
+
+a = 2
+for a in range(2,len_of_side_of_my_square-1):
+    fill_in_square(grid, mydict, grid[a][b], grid[a-1][b+1], first_edge=grid[a-1][b], pos_first_edge=(a-1,b), in_square=True)
+    a+=1
+
+a,b = 0,34
+fill_in_square(grid, mydict, grid[a+1][b], grid[a][b-1], first_edge=grid[a][b], pos_first_edge=(a,b), in_square=False)
+
+# -------------
+a,b = 0,34
+fill_in_square(grid, mydict, grid[a+1][b], grid[a][b+1], first_edge=grid[a][b], pos_first_edge=(a,b), in_square=True)
+
+a = 2
+for a in range(2,len_of_side_of_my_square-1):
+    fill_in_square(grid, mydict, grid[a][b], grid[a-1][b+1], first_edge=grid[a-1][b], pos_first_edge=(a-1,b), in_square=True)
+    a+=1
+
+a,b = 0,35
+fill_in_square(grid, mydict, grid[a+1][b], grid[a][b-1], first_edge=grid[a][b], pos_first_edge=(a,b), in_square=False)
+
+# -------------
+a,b = 0,35
+fill_in_square(grid, mydict, grid[a+1][b], grid[a][b+1], first_edge=grid[a][b], pos_first_edge=(a,b), in_square=True)
+
+a = 2
+for a in range(2,len_of_side_of_my_square-1):
+    fill_in_square(grid, mydict, grid[a][b], grid[a-1][b+1], first_edge=grid[a-1][b], pos_first_edge=(a-1,b), in_square=True)
+    a+=1
+
+a,b = 0,36
+fill_in_square(grid, mydict, grid[a+1][b], grid[a][b-1], first_edge=grid[a][b], pos_first_edge=(a,b), in_square=False)
+
+# -------------
+a,b = 0,36
+fill_in_square(grid, mydict, grid[a+1][b], grid[a][b+1], first_edge=grid[a][b], pos_first_edge=(a,b), in_square=True)
+
+a = 2
+for a in range(2,len_of_side_of_my_square-1):
+    fill_in_square(grid, mydict, grid[a][b], grid[a-1][b+1], first_edge=grid[a-1][b], pos_first_edge=(a-1,b), in_square=True)
+    a+=1
+
+a,b = 0,37
+fill_in_square(grid, mydict, grid[a+1][b], grid[a][b-1], first_edge=grid[a][b], pos_first_edge=(a,b), in_square=False)
+
+# -------------
+a,b = 0,37
+fill_in_square(grid, mydict, grid[a+1][b], grid[a][b+1], first_edge=grid[a][b], pos_first_edge=(a,b), in_square=True)
+
+a = 2
+for a in range(2,len_of_side_of_my_square-1):
+    fill_in_square(grid, mydict, grid[a][b], grid[a-1][b+1], first_edge=grid[a-1][b], pos_first_edge=(a-1,b), in_square=True)
+    a+=1
+
+a,b = 0,38
+fill_in_square(grid, mydict, grid[a+1][b], grid[a][b-1], first_edge=grid[a][b], pos_first_edge=(a,b), in_square=False)
+
+# -------------
+a,b = 0,38
+fill_in_square(grid, mydict, grid[a+1][b], grid[a][b+1], first_edge=grid[a][b], pos_first_edge=(a,b), in_square=True)
+
+a = 2
+for a in range(2,len_of_side_of_my_square-1):
+    fill_in_square(grid, mydict, grid[a][b], grid[a-1][b+1], first_edge=grid[a-1][b], pos_first_edge=(a-1,b), in_square=True)
+    a+=1
+
+a,b = 0,39
+fill_in_square(grid, mydict, grid[a+1][b], grid[a][b-1], first_edge=grid[a][b], pos_first_edge=(a,b), in_square=False)
+## -------------
+a,b = 0,39
+fill_in_square(grid, mydict, grid[a+1][b], grid[a][b+1], first_edge=grid[a][b], pos_first_edge=(a,b), in_square=True)
+
+a = 2
+for a in range(2,len_of_side_of_my_square-1):
+    fill_in_square(grid, mydict, grid[a][b], grid[a-1][b+1], first_edge=grid[a-1][b], pos_first_edge=(a-1,b), in_square=True)
+    a+=1
+
+# fill_in_square(grid, mydict, grid[9][40], grid[10][39], first_edge=grid[9][39], pos_first_edge=(9,39), in_square=True)
+# fill_in_square(grid, mydict, grid[9][40], grid[10][39], first_edge=grid[9][39], pos_first_edge=(9,39), in_square=True)
+
+print(grid[int(len_of_side_of_my_square/2)][int(len_of_side_of_my_square/2)])
 
 """
 note to myself:
 (x,y) --> je descends (x) et ensuite je vais à droite (y)
 """
 
-print(grid[0])
-print(grid[1])
-print(grid[2])
-print(grid[3])
-print(grid[4])
-print(grid[5+0])
-print(grid[5+1])
-print(grid[5+2])
-print(grid[5+3])
-print(grid[5+4])
-print(grid[10+0])
-print(grid[10+1])
-print(grid[10+2])
-print(grid[10+3])
-print(grid[10+4])
-
 # Logique à la main
-# ------
-# print(return_elem(mydict, 1448, 384, first_edge=930))
 
 
 # 280 — 292 — 471 —  390 — 1084— 1053
@@ -191,44 +516,3 @@ print(grid[10+4])
 # 1448 — 242 —1375 —1650 — 957 — 121
 #1631 —1202 — 847 — 761  — 309 — 1354
 #657 — 1177 — 607 — 481  — 1585—
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-def example_solution(reverse=True):
-    mydict = create_dict(input_, reverse)
-    # print()
-    counts_mydict = count_occurrences_per_key_in_mydict(mydict)
-    # print(sorted(counts_mydict.items()))
-    # print()
-    max = 0
-    center_int = []
-    for k,v in counts_mydict.items():
-        if v > max:
-            max = v
-            if center_int == []:
-                center_int.append(k)
-            else:
-                center_int.pop(0)
-                center_int.append(k)
-        elif v == max:
-            center_int.append(k)
-
-    print(max, (center_int))
-
-# example_solution()
