@@ -51,8 +51,8 @@ def build_edges_of_grid(len_of_side_of_my_square):
 
 mydict = create_dict(input_, reverse=True)
 counts_mydict = count_occurrences_per_key_in_mydict(mydict)
-print(len(mydict))
-print()
+# print(len(mydict))
+# print()
 
 edges_of_my_squares = []
 for elem in mydict:
@@ -64,8 +64,8 @@ len_of_side_of_my_square = int(math.sqrt(len(mydict)))
 grid = build_edges_of_grid(len_of_side_of_my_square)
 # print(mydict)
 # print()
-print(edges_of_my_squares)
-print()
+# print(edges_of_my_squares)
+# print()
 
 # first_edge = 7
 # a,b = (mydict[first_edge])
@@ -119,18 +119,18 @@ a,b = mydict[first_edge]
 print(first_edge, a, b)
 print()
 res1 = fill_in_square(mydict, a, b, first_edge, pos_first_edge=(0,0), in_square=True)
-elem = fill_in_square(mydict, first_edge, res1, first_edge=a, pos_first_edge=(0,1), in_square=False)
-elem = fill_in_square(mydict, a=384, b=1448, first_edge=930, pos_first_edge=(0,1), in_square=True)
-elem = fill_in_square(mydict, first_edge, res1, first_edge=b, pos_first_edge=(1,0), in_square=False, going_down=True)
-elem = fill_in_square(mydict, a=471, b=384, first_edge=292, pos_first_edge=(1,0), in_square=True)
-elem = fill_in_square(mydict, a=1066, b=242, first_edge=384, pos_first_edge=(1,1), in_square=True)
-elem = fill_in_square(mydict, a=292, b=1066, first_edge=471, pos_first_edge=(2,0), in_square=False, going_down=True)
-elem = fill_in_square(mydict, a=1066, b=390, first_edge=471, pos_first_edge=(2,0), in_square=True)
-elem = fill_in_square(mydict, a=1066, b=242, first_edge=384, pos_first_edge=(1,1), in_square=True)
-elem = fill_in_square(mydict, a=1375, b=1654, first_edge=1066, pos_first_edge=(2,1), in_square=True)
-elem = fill_in_square(mydict, a=471, b=1654, first_edge=390, pos_first_edge=(3,0), in_square=False, going_down=True)
-elem = fill_in_square(mydict, a=1084, b=1654, first_edge=390, pos_first_edge=(3,0), in_square=True)
-elem = fill_in_square(mydict, a=898, b=1650, first_edge=1654, pos_first_edge=(3,1), in_square=True)
+res2 = fill_in_square(mydict, first_edge, res1, first_edge=a, pos_first_edge=(0,1), in_square=False)
+res3 = fill_in_square(mydict, a=res1, b=res2, first_edge=a, pos_first_edge=(0,1), in_square=True)
+res4 = fill_in_square(mydict, first_edge, res1, first_edge=b, pos_first_edge=(1,0), in_square=False, going_down=True)
+elem = fill_in_square(mydict, a=res4, b=res1, first_edge=b, pos_first_edge=(1,0), in_square=True)
+# elem = fill_in_square(mydict, a=1066, b=242, first_edge=384, pos_first_edge=(1,1), in_square=True)
+# elem = fill_in_square(mydict, a=292, b=1066, first_edge=471, pos_first_edge=(2,0), in_square=False, going_down=True)
+# elem = fill_in_square(mydict, a=1066, b=390, first_edge=471, pos_first_edge=(2,0), in_square=True)
+# elem = fill_in_square(mydict, a=1066, b=242, first_edge=384, pos_first_edge=(1,1), in_square=True)
+# elem = fill_in_square(mydict, a=1375, b=1654, first_edge=1066, pos_first_edge=(2,1), in_square=True)
+# elem = fill_in_square(mydict, a=471, b=1654, first_edge=390, pos_first_edge=(3,0), in_square=False, going_down=True)
+# elem = fill_in_square(mydict, a=1084, b=1654, first_edge=390, pos_first_edge=(3,0), in_square=True)
+# elem = fill_in_square(mydict, a=898, b=1650, first_edge=1654, pos_first_edge=(3,1), in_square=True)
 
 
 print('el', elem)
