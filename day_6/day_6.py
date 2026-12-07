@@ -53,7 +53,7 @@ def return_elem(mydict, a, b, first_edge, in_square=True):
         for elem in mydict[first_edge]:
             if elem != a and elem != b: return (elem)
 
-def fill_in_square(mydict, a, b, first_edge, in_square, pos_first_edge, going_down=False):
+def fill_in_square(grid, mydict, a, b, first_edge, in_square, pos_first_edge, going_down=False):
     elem = return_elem(mydict, a, b, first_edge=first_edge, in_square=in_square)
     pos_X, pos_Y = pos_first_edge
     if in_square:
@@ -70,15 +70,15 @@ def fill_in_square(mydict, a, b, first_edge, in_square, pos_first_edge, going_do
 
     return elem
 
-def first_two_rows(mydict, grid, a, b):
+def first_two_rows(mydict, grid, a, b, len_of_side_of_my_square):
     while a != len_of_side_of_my_square-1:
-        fill_in_square(mydict, grid[b+a-1][b], grid[a][b+1], first_edge=grid[a][b], pos_first_edge=(a,b), in_square=False, going_down=True)
-        fill_in_square(mydict, a=grid[a+1][b], b=grid[a][b+1], first_edge=grid[a][b], pos_first_edge=(a,b), in_square=True)
+        fill_in_square(grid, mydict, grid[b+a-1][b], grid[a][b+1], first_edge=grid[a][b], pos_first_edge=(a,b), in_square=False, going_down=True)
+        fill_in_square(grid, mydict, a=grid[a+1][b], b=grid[a][b+1], first_edge=grid[a][b], pos_first_edge=(a,b), in_square=True)
         a+=1
 
 # slowly implementing res
 mydict = create_dict(input_, reverse=True)
-counts_mydict = count_occurrences_per_key_in_mydict(mydict)
+# counts_mydict = count_occurrences_per_key_in_mydict(mydict)
 
 edges_of_my_squares = []
 for elem in mydict:
@@ -90,12 +90,59 @@ grid = build_edges_of_grid(len_of_side_of_my_square, edges_of_my_squares)
 first_edge = edges_of_my_squares[0]
 a,b = mydict[first_edge]
 
-res1 = fill_in_square(mydict, a, b, first_edge, pos_first_edge=(0,0), in_square=True)
+fill_in_square(grid, mydict, a, b, first_edge, pos_first_edge=(0,0), in_square=True)
 
 a, b = 1,0
-first_two_rows(mydict, grid, a, b)
-fill_in_square(mydict, grid[a-1][b], grid[a][b+1], first_edge=grid[a-1][b+1], pos_first_edge=(a-1,b+1), in_square=False) #(1,2)
+first_two_rows(mydict, grid, a, b, len_of_side_of_my_square)
+fill_in_square(grid, mydict, grid[a-1][b], grid[a][b+1], first_edge=grid[a-1][b+1], pos_first_edge=(a-1,b+1), in_square=False) #(1,2)
 
+a,b = 0,1
+while a != len_of_side_of_my_square-1:
+    fill_in_square(grid, mydict, grid[a+1][b], grid[a][b+1], first_edge=grid[a][b], pos_first_edge=(a,b), in_square=True)
+    a += 1
+
+a,b = 0,1
+fill_in_square(grid, mydict, grid[a][b], grid[a][2*b-1], first_edge=grid[a][b+1], pos_first_edge=(a,b+1), in_square=False)
+# b += 1
+
+a,b = 0,2
+while a != len_of_side_of_my_square-1:
+    fill_in_square(grid, mydict, grid[a+1][b], grid[a][b+1], first_edge=grid[a][b], pos_first_edge=(a,b), in_square=True)
+    a += 1
+
+a,b = 0,2
+fill_in_square(grid, mydict, grid[a][b], grid[a+1][2*b-1], first_edge=grid[a][b+1], pos_first_edge=(a,b+1), in_square=False)
+
+a,b = 0,3
+while a != len_of_side_of_my_square-1:
+    fill_in_square(grid, mydict, grid[a+1][b], grid[a][b+1], first_edge=grid[a][b], pos_first_edge=(a,b), in_square=True)
+    a += 1
+
+a,b = 0,3
+fill_in_square(grid, mydict, grid[a][b], grid[a+1][2*b-1], first_edge=grid[a][b+1], pos_first_edge=(a,b+1), in_square=False)
+
+a,b = 0,4
+while a != len_of_side_of_my_square-1:
+    fill_in_square(grid, mydict, grid[a+1][b], grid[a][b+1], first_edge=grid[a][b], pos_first_edge=(a,b), in_square=True)
+    a += 1
+
+a,b = 0,4
+fill_in_square(grid, mydict, grid[a][b], grid[a+1][2*b-1], first_edge=grid[a][b+1], pos_first_edge=(a,b+1), in_square=False)
+
+
+
+
+
+
+
+
+# fill_in_square(grid, mydict, grid[a+1][b], grid[a][b+1], first_edge=grid[a][b], pos_first_edge=(a,b), in_square=True)
+# a += 1
+# fill_in_square(grid, mydict, grid[a+1][b], grid[a][b+1], first_edge=grid[a][b], pos_first_edge=(a,b), in_square=True)
+# a += 1
+# fill_in_square(grid, mydict, grid[a+1][b], grid[a][b+1], first_edge=grid[a][b], pos_first_edge=(a,b), in_square=True)
+# a += 1
+# fill_in_square(grid, mydict, grid[a+1][b], grid[a][b+1], first_edge=grid[a][b], pos_first_edge=(a,b), in_square=True)
 # a, b = 1,1
 # while a != len_of_side_of_my_square-1:
 #     fill_in_square(mydict, grid[b+a-1][b], grid[a][b+1], first_edge=grid[a][b], pos_first_edge=(a,b), in_square=False, going_down=True)
@@ -133,7 +180,6 @@ print(grid[10+1])
 print(grid[10+2])
 print(grid[10+3])
 print(grid[10+4])
-
 
 # Logique à la main
 # ------
