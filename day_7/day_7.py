@@ -4,7 +4,6 @@ input_="puzzle_input"
 
 # input_="example"
 input_ = open(f"day_7/{input_}.txt", "r").read().split("\n")[:-1]
-print(len(input_))
 
 def create_dict(input_):
     mydict = {}
@@ -45,13 +44,32 @@ def implement_dict(input_, mydict):
                     input_.pop(i)
     return (mydict)
 
-mydict = create_dict(input_)
-while "SHOVEL" not in mydict:
-    length = len(mydict)
-    mydict = implement_dict(input_, mydict)
-    if len(mydict) == length:
-        break
+def part1(input_, print_=False):
+    mydict = create_dict(input_)
+    while "SHOVEL" not in mydict:
+        length = len(mydict)
+        mydict = implement_dict(input_, mydict)
+        if len(mydict) == length:
+            break
 
-pprint(mydict)
-print()
-print((input_)[:10])
+    if print_: pprint(mydict)
+    if print_: print()
+
+    if "SHOVEL" in mydict:
+        return mydict["SHOVEL"]
+
+    else:
+        for elem in input_:
+            if "SHOVEL" in elem:
+                key = (elem.split(" ")[-1])
+                coord = (elem.split(" from")[0].replace("+","").split("is ")[-1]).split(",")
+                x,y = int(coord[0]), int(coord[1])
+                if print_: print((x,y))
+                x_key, y_key = (mydict[key])
+                if print_: print((x_key,y_key))
+                return ((x_key+x, y_key+y))
+
+answer = part1(input_)
+print(answer)
+
+# (15393, 19527) That's not the right answer.
