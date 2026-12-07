@@ -1,7 +1,8 @@
-# input_="puzzle_input"
-input_ = "example"
+import math
+
+input_="puzzle_input"
+# input_ = "example"
 input_ = open(f"day_6/{input_}.txt", "r").read().split()
-# print(input_)
 
 def create_dict(input_, reverse=False):
     all_links = []
@@ -37,38 +38,133 @@ def count_occurrences_per_key_in_mydict(mydict):
         counts_mydict[elem] = len(mydict[elem])
     return counts_mydict
 
-class Node():
-    def __init__(self, elem, mydict):
-        self.leaves = mydict[elem]
+def print_grid(grid):
+    for gr in grid:
+        print(gr)
 
-mydict = create_dict(input_)
-print()
+def build_edges_of_grid(len_of_side_of_my_square):
+    grid = []
+    for _ in range(len_of_side_of_my_square): grid.append([""]*len_of_side_of_my_square)
+    grid[0][0] = edges_of_my_squares[0]
+    return grid
+
+
+mydict = create_dict(input_, reverse=True)
 counts_mydict = count_occurrences_per_key_in_mydict(mydict)
-print(sorted(counts_mydict.items()))
+print(len(mydict))
 print()
 
-def recurrence(node):
-    if node.leaves:
-        poped = (node.leaves.pop(0))
-        print(node.leaves)
-        try: recurrence(n)
-        except KeyError: print(f"For node {poped}, we are done.")
+edges_of_my_squares = []
+for elem in mydict:
+    if len(mydict[elem]) == 2:
+        edges_of_my_squares.append(elem)
 
-for num in mydict:
-    print(num, end=": ")
-    node = Node(num, mydict)
-    while node.leaves != []:
-        poped = (node.leaves.pop(0))
-        print(node.leaves)
-        try:
-            n = Node(poped, mydict)
-            print(poped, n.leaves)
-            recurrence(node)
-        except KeyError:
-            print(f"For node {poped}, we are done.")
+len_of_side_of_my_square = int(math.sqrt(len(mydict)))
+
+grid = build_edges_of_grid(len_of_side_of_my_square)
+# print(mydict)
+# print()
+print(edges_of_my_squares)
 print()
-print(Node(1, mydict).leaves)
+
+# first_edge = 7
+# a,b = (mydict[first_edge])
+
+def return_elem(mydict, a, b, first_edge, in_square=True):
+    if in_square:
+        for elem in mydict[a]:
+            if elem in mydict[b] and elem != first_edge:
+                return (elem)
+    else:
+        for elem in mydict[first_edge]:
+            if elem != a and elem != b:
+                return (elem)
+
+def fill_in_square(mydict, a, b, first_edge, in_square, pos_first_edge, going_down=False):
+    elem = return_elem(mydict, a, b, first_edge=first_edge, in_square=in_square)
+    # print("return", elem)
+    pos_X, pos_Y = pos_first_edge
+
+    if in_square:
+        if grid[pos_X][pos_Y] =="":
+            grid[pos_X].pop(pos_Y)
+            grid[pos_X].insert(pos_Y, first_edge)
+
+        if grid[pos_X][pos_Y+1] =="":
+            grid[pos_X].pop(pos_Y+1)
+            grid[pos_X].insert(pos_Y+1, a)
+
+        if grid[pos_X+1][pos_Y] =="":
+            grid[pos_X+1].pop(pos_Y)
+            grid[pos_X+1].insert(pos_Y, b)
+
+        grid[pos_X+1].pop(pos_Y+1)
+        grid[pos_X+1].insert(pos_Y+1, elem)
+        # print("elem stays", elem)
+
+    else:
+        if grid[pos_X][pos_Y+1] =="":
+            grid[pos_X].pop(pos_Y+1)
+            grid[pos_X].insert(pos_Y+1, elem)
+        if going_down:
+            grid[pos_X+1].pop(pos_Y)
+            grid[pos_X+1].insert(pos_Y, elem)
+
+
+    return elem
+
+
+first_edge = edges_of_my_squares[0]
+a,b = mydict[first_edge]
+print(first_edge, a, b)
 print()
+res1 = fill_in_square(mydict, a, b, first_edge, pos_first_edge=(0,0), in_square=True)
+elem = fill_in_square(mydict, first_edge, res1, first_edge=a, pos_first_edge=(0,1), in_square=False)
+elem = fill_in_square(mydict, a=384, b=1448, first_edge=930, pos_first_edge=(0,1), in_square=True)
+elem = fill_in_square(mydict, first_edge, res1, first_edge=b, pos_first_edge=(1,0), in_square=False, going_down=True)
+elem = fill_in_square(mydict, a=471, b=384, first_edge=292, pos_first_edge=(1,0), in_square=True)
+elem = fill_in_square(mydict, a=1066, b=242, first_edge=384, pos_first_edge=(1,1), in_square=True)
+elem = fill_in_square(mydict, a=292, b=1066, first_edge=471, pos_first_edge=(2,0), in_square=False, going_down=True)
+elem = fill_in_square(mydict, a=1066, b=390, first_edge=471, pos_first_edge=(2,0), in_square=True)
+elem = fill_in_square(mydict, a=1066, b=242, first_edge=384, pos_first_edge=(1,1), in_square=True)
+elem = fill_in_square(mydict, a=1375, b=1654, first_edge=1066, pos_first_edge=(2,1), in_square=True)
+elem = fill_in_square(mydict, a=471, b=1654, first_edge=390, pos_first_edge=(3,0), in_square=False, going_down=True)
+elem = fill_in_square(mydict, a=1084, b=1654, first_edge=390, pos_first_edge=(3,0), in_square=True)
+elem = fill_in_square(mydict, a=898, b=1650, first_edge=1654, pos_first_edge=(3,1), in_square=True)
+
+
+print('el', elem)
+
+print(grid[0])
+print(grid[1])
+print(grid[2])
+print(grid[3])
+print(grid[4])
+# print_grid(grid)
+print()
+print(grid[1][2])
+
+# print(return_elem(mydict, 1448, 384, first_edge=930))
+
+
+
+# Logique à la main
+
+# 280 — 292 — 471 —  390 — 1084— 1053
+# 930 — 384 —1066 — 1654 — 898 — 1586
+# 1448 — 242 —1375 —1650 — 957 — 121
+#1631 —1202 — 847 — 761  — 309 — 1354
+#657 — 1177 — 607 — 481  — 1585—
+
+
+
+
+
+
+
+
+
+
 
 
 
@@ -99,4 +195,4 @@ def example_solution(reverse=True):
 
     print(max, (center_int))
 
-example_solution()
+# example_solution()
