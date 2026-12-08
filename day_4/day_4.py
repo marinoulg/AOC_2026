@@ -104,6 +104,16 @@ elem = "???ybr"
 
 # print(sequence)
 
+def delete_interrogation_devant(elem):
+    chars = []
+    for char in elem:
+        chars.append(char)
+    pops = []
+    while chars[0] == "?":
+        poped = chars.pop(0)
+        pops.append(poped)
+    return (''.join(chars)), pops
+
 def first_part(input_, testdict2):
     sequences = []
     to_pop = []
@@ -340,9 +350,115 @@ def first_part(input_, testdict2):
                             # print((elem_og, sequence))
                             sequences.append((elem_og, sequence))
                             to_pop.append(_)
+
+            elif elem[0] == "?" and len(set(elem)) == 3 and elem[-2] != "?" and elem.count(elem[-2]) == 1 and elem.count(elem[-1]) == 1:
+                if len(elem)%2==0:
+                    sequence = elem[-2:]
+                    # print((elem_og, sequence))
+                    sequences.append((elem_og, sequence))
+                    to_pop.append(_)
+                else:
+                    sequence = elem[-1]+elem[-2]
+                    # print((elem_og, sequence))
+                    sequences.append((elem_og, sequence))
+                    to_pop.append(_)
+            elif elem[0] == "?" and len(set(elem)) == 3:
+                myliste = list(set(elem))
+                myliste.remove("?")
+                if elem.count(myliste[0])==1 and elem.count(myliste[1])==1:
+                    chars, poped = delete_interrogation_devant(elem)
+                    if len(chars)%2 == 0 and len(poped)%2 == 0:
+                        sequence = chars[0]+chars[-1]
+                        # print((elem_og, sequence))
+                        sequences.append((elem_og, sequence))
+                        to_pop.append(_)
+                    else:
+                        if len(poped)%2==0:
+                            sequence = chars[-1]+chars[-1]+chars[0]
+                            # print((elem_og, sequence))
+                            sequences.append((elem_og, sequence))
+                            to_pop.append(_)
+                        else:
+                            sequence = chars[0]+chars[-1]+chars[-1]
+                            # print((elem_og, sequence))
+                            sequences.append((elem_og, sequence))
+                            to_pop.append(_)
+                else:
+                    chars, poped = delete_interrogation_devant(elem)
+                    # print(chars)
+                    if len(chars) == 4 and chars[0] == chars[2]:
+                        if len(poped)%2==0:
+                            sequence = chars[0]+(chars[1] if chars[1] !="?" else chars[-1])
+                            # print((elem_og, sequence))
+                            sequences.append((elem_og, sequence))
+                            to_pop.append(_)
+                        else:
+                            sequence = (chars[1] if chars[1] !="?" else chars[-1])+chars[0]
+                            # print((elem_og, sequence))
+                            sequences.append((elem_og, sequence))
+                            to_pop.append(_)
+                    elif len(chars) == 4 and chars[0] == chars[1]:
+                        if len(poped)%2==0:
+                            sequence = chars[0]*2+chars[-1]*2
+                            # print((elem_og, sequence))
+                            sequences.append((elem_og, sequence))
+                            to_pop.append(_)
+                        elif len(poped)==1:
+                            sequence = chars[-1]+chars[0]*3
+                            # print((elem_og, sequence))
+                            sequences.append((elem_og, sequence))
+                            to_pop.append(_)
+
+                        elif len(poped)==3:
+                            sequence = chars[0]*2+chars[-1]+chars[0]
+                            # print((elem_og, sequence))
+                            sequences.append((elem_og, sequence))
+                            to_pop.append(_)
+
+
+
+                    else:
+                        if chars[0] == chars[-1] and chars[-2] != "?" and chars.count(chars[-2])==1:
+                            if len(chars) == 4:
+                                if len(poped)%3==0:
+                                    sequence = chars[0]+chars[-2]*2
+                                    # print((elem_og, sequence))
+                                    sequences.append((elem_og, sequence))
+                                    to_pop.append(_)
+                                elif len(poped)==4:
+                                    sequence = chars[-2]+chars[0]+chars[-2]
+                                    # print((elem_og, sequence))
+                                    sequences.append((elem_og, sequence))
+                                    to_pop.append(_)
+                                elif len(poped)==2:
+                                    sequence = chars[-2]*2+chars[0]
+                                    # print((elem_og, sequence))
+                                    sequences.append((elem_og, sequence))
+                                    to_pop.append(_)
+                            else:
+                                sequence = chars[0]+chars[-2]+chars[0]*3
+                                # print((elem_og, sequence))
+                                sequences.append((elem_og, sequence))
+                                to_pop.append(_)
+                        else:
+                            print(chars)
+                        ""
+
+
+
+
+
             # ?r???v?
             # ??o???y
-            # elif elem[0] == "?" and
+            # elif elem[0] == "?" and len(set(elem)) == 3:
+            #     c = -1
+            #     for char in elem:
+            #         if char != "?":
+            #             if c == -1: pass
+            #             else: break
+            #         else: c+= 1
+            #     if c == 3:
+            #         print(elem)
 
 
 
