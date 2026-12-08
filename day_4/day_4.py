@@ -553,7 +553,6 @@ def first_part(input_, testdict2):
                                                 to_pop.append(_)
                                 else:
                                     if len(chars)== 6:
-
                                         if chars[4]=="?" and chars[2]=="?" and chars[3]=="?":
                                             if chars[0]==chars[1]:
                                                 if len(poped)==1:
