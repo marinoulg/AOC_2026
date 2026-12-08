@@ -82,9 +82,7 @@ def find_edges(mydict):
         if len(mydict[elem]) == 2: edges_of_my_squares.append(elem)
     return edges_of_my_squares
 
-def part1(input_):
-    mydict = create_dict(input_, reverse=True)
-
+def fill_in_entire_grid(mydict):
     # find edges in my square
     edges_of_my_squares = find_edges(mydict)
 
@@ -118,9 +116,23 @@ def part1(input_):
         fill_in_square(grid, mydict, a=grid[a+1][b], b=grid[a][b+1], first_edge=grid[a][b], pos_first_edge=(a,b), in_square=True)
         a+=1
 
+    return grid, len_of_side_of_my_square
+
+def part1(input_):
+    mydict = create_dict(input_, reverse=True)
+    grid, len_of_side_of_my_square = fill_in_entire_grid(mydict)
     return (grid[int(len_of_side_of_my_square/2)][int(len_of_side_of_my_square/2)])
 
 print(part1(input_))
+
+
+# --------------------------- Part 2 ---------------------------
+
+
+
+
+
+
 
 
 
@@ -130,4 +142,3 @@ print(part1(input_))
 note to myself:
 (x,y) --> je descends (x) et ensuite je vais à droite (y)
 """
-
