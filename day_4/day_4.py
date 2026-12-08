@@ -415,8 +415,6 @@ def first_part(input_, testdict2):
                             sequences.append((elem_og, sequence))
                             to_pop.append(_)
 
-
-
                     else:
                         if chars[0] == chars[-1] and chars[-2] != "?" and chars.count(chars[-2])==1:
                             if len(chars) == 4:
