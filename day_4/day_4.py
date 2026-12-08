@@ -439,8 +439,147 @@ def first_part(input_, testdict2):
                                 sequences.append((elem_og, sequence))
                                 to_pop.append(_)
                         else:
-                            print(chars)
-                        ""
+                            if len(chars)== 4:
+                                if chars[1] == chars[-1]:
+                                    if len(poped)%2==0:
+                                        sequence = chars[0]+chars[1]
+                                        # print((elem_og, sequence))
+                                        sequences.append((elem_og, sequence))
+                                        to_pop.append(_)
+                                    else:
+                                        sequence = chars[1]+chars[0]
+                                        # print((elem_og, sequence))
+                                        sequences.append((elem_og, sequence))
+                                        to_pop.append(_)
+                                else:
+                                    if chars[-2]=="?":
+                                        if len(poped)==1:
+                                            sequence = chars[1]+chars[0]+chars[1]
+                                            # print((elem_og, sequence))
+                                            sequences.append((elem_og, sequence))
+                                            to_pop.append(_)
+                                        else:
+                                            if len(poped)==2:
+                                                sequence = chars[1]*2+chars[0]
+                                                # print((elem_og, sequence))
+                                                sequences.append((elem_og, sequence))
+                                                to_pop.append(_)
+                                    else:
+                                        if len(poped)==2:
+                                            sequence = chars[-1]*2+chars[0]*2
+                                            # print((elem_og, sequence))
+                                            sequences.append((elem_og, sequence))
+                                            to_pop.append(_)
+                            else:
+                                if len(chars)== 5:
+                                    if chars[2]==chars[-1] and chars.count("?")==2:
+                                        if len(poped)%3==0:
+                                            sequence = chars[0]+chars[2]*2
+                                            # print((elem_og, sequence))
+                                            sequences.append((elem_og, sequence))
+                                            to_pop.append(_)
+                                        elif len(poped)%2==0:
+                                            sequence = chars[2]*2+chars[0]
+                                            # print((elem_og, sequence))
+                                            sequences.append((elem_og, sequence))
+                                            to_pop.append(_)
+                                    elif chars.count("?")==2 and chars[0]==chars[-1]:
+                                        if "?" != chars[2]:
+                                            if len(poped)==2:
+                                                sequence = chars[0]+chars[2]+chars[0]
+                                                # print((elem_og, sequence))
+                                                sequences.append((elem_og, sequence))
+                                                to_pop.append(_)
+                                        else:
+                                            sequence = chars[1]+chars[0]
+                                            # print((elem_og, sequence))
+                                            sequences.append((elem_og, sequence))
+                                            to_pop.append(_)
+
+                                    else:
+                                        if chars[1]==chars[-1]:
+                                            if len(poped)==1:
+                                                sequence = chars[1]+chars[0]+chars[1]
+                                                # print((elem_og, sequence))
+                                                sequences.append((elem_og, sequence))
+                                                to_pop.append(_)
+                                            else:
+                                                sequence = chars[0]+chars[1]
+                                                # print((elem_og, sequence))
+                                                sequences.append((elem_og, sequence))
+                                                to_pop.append(_)
+
+                                        elif chars[0]==chars[-1]:
+                                            if chars.count(chars[0])==2:
+                                                if len(poped)==2:
+                                                    sequence = chars[0]+chars[1]
+                                                    # print((elem_og, sequence))
+                                                    sequences.append((elem_og, sequence))
+                                                    to_pop.append(_)
+                                                else:
+                                                    sequence = chars[1]+chars[0]
+                                                    # print((elem_og, sequence))
+                                                    sequences.append((elem_og, sequence))
+                                                    to_pop.append(_)
+                                            else:
+                                                sequence = chars[0]*2+chars[0]+chars[1]
+                                                # print((elem_og, sequence))
+                                                sequences.append((elem_og, sequence))
+                                                to_pop.append(_)
+
+                                        else:
+                                            if chars[0]==chars[1]:
+                                                if len(poped)==1:
+                                                    sequence = chars[-1]+chars[0]*4
+                                                    # print((elem_og, sequence))
+                                                    sequences.append((elem_og, sequence))
+                                                    to_pop.append(_)
+
+                                                elif len(poped)==2:
+                                                    sequence = chars[0]+chars[-1]+chars[0]*3
+                                                    # print((elem_og, sequence))
+                                                    sequences.append((elem_og, sequence))
+                                                    to_pop.append(_)
+
+                                                elif len(poped)==3:
+                                                    sequence = chars[0]*2+chars[-1]+chars[0]*2
+                                                    # print((elem_og, sequence))
+                                                    sequences.append((elem_og, sequence))
+                                                    to_pop.append(_)
+                                            else:
+                                                sequence = chars[-1]+chars[0]*2
+                                                # print((elem_og, sequence))
+                                                sequences.append((elem_og, sequence))
+                                                to_pop.append(_)
+                                else:
+                                    if len(chars)== 6:
+
+                                        if chars[4]=="?" and chars[2]=="?" and chars[3]=="?":
+                                            if chars[0]==chars[1]:
+                                                if len(poped)==1:
+                                                    sequence = chars[-1]+chars[0]*2
+                                                    # print((elem_og, sequence))
+                                                    sequences.append((elem_og, sequence))
+                                                    to_pop.append(_)
+                                            else:
+                                                if len(poped)==2:
+                                                    sequence = chars[-1]*2+chars[0]
+                                                    # print((elem_og, sequence))
+                                                    sequences.append((elem_og, sequence))
+                                                    to_pop.append(_)
+                                                elif len(poped)==1:
+                                                    sequence = chars[-1]+chars[0]+chars[-1]
+                                                    # print((elem_og, sequence))
+                                                    sequences.append((elem_og, sequence))
+                                                    to_pop.append(_)
+                                                else: pass
+                                        else:
+                                            print(elem_og, chars)
+
+
+
+
+                            ""
 
 
 
