@@ -586,7 +586,7 @@ def first_part(input_, testdict2):
 
             # ?r???v?
             # ??o???y
-            # elif elem[0] == "?" and len(set(elem)) == 3:
+            # elif elem[0] == "?" and len(set(elem)) == 3: 
             #     c = -1
             #     for char in elem:
             #         if char != "?":
