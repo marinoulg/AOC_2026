@@ -5,7 +5,7 @@ input_="puzzle_input"
 # input_="example"
 input_ = open(f"day_8/{input_}.txt", "r").read().split("\n")
 
-def initialize(input, print_=False):
+def initialize(input_, print_=False):
     password_chars = {}
     for elem in input_:
         if "Seed" in elem:
