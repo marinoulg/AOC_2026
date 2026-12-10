@@ -1,17 +1,6 @@
 import pandas as pd
 from pprint import pprint
 
-input_="example"
-input_ = open(f"day_9/{input_}.txt", "r").read().split()
-print(input_)
-
-"""
-F connects to the tile below it and the tile to the right.
-7 connects to the tile below it and the tile to the left.
-L connects to the tile above it and the tile to the right.
-J connects to the tile above it and the tile to the left.
-"""
-
 def print_grid(grid):
     for elem in grid:
         print("".join(elem))
@@ -131,6 +120,7 @@ def get_grid(coordinates, len_of_side_of_my_square):
                 if grid[x][y+1] == ".": grid[x][y+1] = "-"
                 if (x+1) <= len_of_side_of_my_square-1 and grid[x+1][y] == ".":
                     if (x+2) <= len_of_side_of_my_square-1 and (y == 0 or y==-1):
+                        ""
                         if grid[x+2][y] != "F": grid[x+1][y] = "|"
                         else: grid[x+1][y] = "L"; coordinates["L"].append((x+1,y))
         elif key == "L":
@@ -139,6 +129,7 @@ def get_grid(coordinates, len_of_side_of_my_square):
                     grid[x][y] = "L"
                     if (x+1) <= len_of_side_of_my_square-1 and grid[x+1][y] == ".":
                         if (x+2) <= len_of_side_of_my_square-1 and (y == 0 or y==-1):
+                            ""
                             if grid[x+2][y] != "L": grid[x+1][y] = "|"
                             else: grid[x+1][y] = "F"; coordinates["F"].append((x+1,y))
                     if grid[x][y+1] == ".": grid[x][y+1] = "-"
@@ -181,7 +172,7 @@ def get_grid(coordinates, len_of_side_of_my_square):
         # print()
     return grid
 
-def get_printing_time(coordinates,microsecs_to_print):
+def get_printing_time(coordinates, microsecs_to_print):
     printing_time = []
     for k in coordinates:
         for value in coordinates[k]:
@@ -191,22 +182,22 @@ def get_printing_time(coordinates,microsecs_to_print):
 
     return (sum(printing_time))
 
+def part1(input_name="example"):
+    input_ = open(f"day_9/{input_name}.txt", "r").read().split()
+    print(input_)
 
-# ----- understand microsecs_to_print -----
-input_tiny = open(f"day_9/example.txt", "r").read().split()
-coords_tiny = get_coordinates(input_ = input_tiny, exclude_char=["#", "."])
-len_of_side_of_my_square = len(input_tiny[0])
-edges_of_my_squares = [(0,0), (0, len_of_side_of_my_square-1),(len_of_side_of_my_square-1,0), (len_of_side_of_my_square-1, len_of_side_of_my_square-1)]
-grid = get_grid(coords_tiny, len_of_side_of_my_square)
-print(grid)
-coordinates = add_coorect_tiles_to_edges(coords_tiny, edges_of_my_squares)
-microsecs_to_print = build_microsecs_to_print()
-coordinates = get_coordinates_plus_1(grid, exclude_char=["#", "."])
-grid = get_grid(coords_tiny, len_of_side_of_my_square)
+    len_of_side_of_my_square = len(input_[0])
+    edges_of_my_squares = [(0,0), (0, len_of_side_of_my_square-1),
+                        (len_of_side_of_my_square-1,0), (len_of_side_of_my_square-1, len_of_side_of_my_square-1)]
 
-pprint(coords_tiny)
-print()
-print_grid(grid)
-print()
-printing_time = get_printing_time(coords_tiny, microsecs_to_print)
-print(printing_time)
+    coordinates = get_coordinates(input_)
+    coordinates = add_coorect_tiles_to_edges(coordinates, edges_of_my_squares)
+    grid = get_grid(coordinates, len_of_side_of_my_square)
+    print_grid(grid)
+    microsecs_to_print = build_microsecs_to_print()
+    print()
+    coordinates = get_coordinates_plus_1(grid, exclude_char=["#", "."])
+    printing_time = get_printing_time(coordinates, microsecs_to_print)
+    return (printing_time)
+
+print(part1("example"))
