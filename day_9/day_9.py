@@ -22,35 +22,20 @@ def build_edges_of_grid(len_of_side_of_my_square):
 
     return grid
 
-def get_coordinates(input_, exclude_char=False):
+def get_coordinates(input_, exclude_char=[]):
     coordinates = {}
     for i,elem in enumerate(input_):
         for j,char in enumerate(elem):
-            if exclude_char:
+            if exclude_char != []:
                 if char not in exclude_char:
+                    # print(char)
                     if char not in coordinates: coordinates[char] = [(i,j)]
-                    elif (i,j) in coordinates[char]: next
+                    # elif (i,j) in coordinates[char]: next
                     else: coordinates[char].append((i,j))
             else:
                 if char not in coordinates: coordinates[char] = [(i,j)]
                 elif (i,j) in coordinates[char]: next
                 else: coordinates[char].append((i,j))
-
-    return coordinates
-
-def get_coordinates_plus_1(input_, exclude_char=False):
-    coordinates = {}
-    for i,elem in enumerate(input_):
-        for j,char in enumerate(elem):
-            if exclude_char:
-                if char not in exclude_char:
-                    if char not in coordinates: coordinates[char] = [(i+1,j)]
-                    elif (i+1,j) in coordinates[char]: next
-                    else: coordinates[char].append((i+1,j))
-            else:
-                if char not in coordinates: coordinates[char] = [(i+1,j)]
-                elif (i+1,j) in coordinates[char]: next
-                else: coordinates[char].append((i+1,j))
 
     return coordinates
 
@@ -117,59 +102,37 @@ def get_grid(coordinates, len_of_side_of_my_square):
             for elem in coordinates[key]:
                 x,y= elem
                 grid[x][y] = "F"
-                if grid[x][y+1] == ".": grid[x][y+1] = "-"
+                if (y+1)<= len_of_side_of_my_square-1 and grid[x][y+1] == ".": grid[x][y+1] = "-"
+                if (x+1)<= len_of_side_of_my_square-1 and grid[x+1][y] == ".": grid[x+1][y] = "|"
                 if (x+1) <= len_of_side_of_my_square-1 and grid[x+1][y] == ".":
                     if (x+2) <= len_of_side_of_my_square-1 and (y == 0 or y==-1):
-                        ""
                         if grid[x+2][y] != "F": grid[x+1][y] = "|"
                         else: grid[x+1][y] = "L"; coordinates["L"].append((x+1,y))
+
         elif key == "L":
-                for elem in coordinates[key]:
-                    x,y = elem
-                    grid[x][y] = "L"
-                    if (x+1) <= len_of_side_of_my_square-1 and grid[x+1][y] == ".":
-                        if (x+2) <= len_of_side_of_my_square-1 and (y == 0 or y==-1):
-                            ""
-                            if grid[x+2][y] != "L": grid[x+1][y] = "|"
-                            else: grid[x+1][y] = "F"; coordinates["F"].append((x+1,y))
-                    if grid[x][y+1] == ".": grid[x][y+1] = "-"
+            for elem in coordinates[key]:
+                x,y = elem
+                grid[x][y] = "L"
+                if (y+1)<= len_of_side_of_my_square-1 and grid[x][y+1] == ".": grid[x][y+1] = "-"
+                if (x-1)<= len_of_side_of_my_square-1 and (x-1) > -1 and grid[x-1][y] == ".": grid[x-1][y] = "|"
+                if (x+1) <= len_of_side_of_my_square-1 and grid[x+1][y] == ".":
+                    if (x+2) <= len_of_side_of_my_square-1 and (y == 0 or y==-1):
+                        if grid[x+2][y] != "L": grid[x+1][y] = "|"
+                        else: grid[x+1][y] = "F"; coordinates["F"].append((x+1,y))
+
         elif key == "J":
-                for elem in coordinates[key]:
-                    x,y= elem
-                    grid[x][y] = "J"
-                    if grid[x-1][y] == ".": grid[x-1][y] = "|"
-                    if grid[x][y-1] == ".": grid[x][y-1] = "-"
+            for elem in coordinates[key]:
+                x,y= elem
+                grid[x][y] = "J"
+                if (x-1)<= len_of_side_of_my_square-1 and (x-1) > -1 and grid[x-1][y] == ".": grid[x-1][y] = "|"
+                if (y-1)<= len_of_side_of_my_square-1 and (y-1) > -1 and grid[x][y-1] == ".": grid[x][y-1] = "-"
         elif key == "7":
-                for elem in coordinates[key]:
-                    x,y= elem
-                    grid[x][y] = "7"
-                    if grid[x][y-1] == ".": grid[x][y-1] = "-"
-                    if grid[x+1][y] == ".": grid[x+1][y] = "|"
+            for elem in coordinates[key]:
+                x,y= elem
+                grid[x][y] = "7"
+                if (y-1)<= len_of_side_of_my_square-1 and (y-1) > -1 and grid[x][y-1] == ".": grid[x][y-1] = "-"
+                if (x+1)<= len_of_side_of_my_square-1 and grid[x+1][y] == ".": grid[x+1][y] = "|"
 
-    print()
-    for x,elem in enumerate(grid):
-        for y,char in enumerate(elem):
-            if char == '-':
-                # print((x,y))
-                if (y+1) <= len_of_side_of_my_square-1:
-                    if (grid[x][y-1] == "F" and grid[x][y+1] == "7") or (grid[x][y-1] == "L" and grid[x][y+1] == "J"): next
-                    else: grid[x][y] = "."
-                else: grid[x][y] = "."
-            if char == '|':
-                # print((x,y))
-                if (x+1) <= len_of_side_of_my_square-1:
-                    if (grid[x-1][y] == "F" and grid[x+1][y] == "L") or (grid[x-1][y] == "7" and grid[x+1][y] == "J"): next
-                    else: grid[x][y] = "."
-                else: grid[x][y] = "."
-
-            elif char == '.':
-                # print((x,y))
-                if (x+1) <= len_of_side_of_my_square-1 and (y+1) <= len_of_side_of_my_square-1:
-                    if (grid[x+1][y] == "7" and grid[x][y+1] == "F"): grid[x][y] = "J"
-                    elif (grid[x][y-1] == "7" and grid[x][y+1] == "F"): grid[x][y] = "L"
-                    else: grid[x][y] = "."
-                else: grid[x][y] = "."
-        # print()
     return grid
 
 def get_printing_time(coordinates, microsecs_to_print):
@@ -178,9 +141,43 @@ def get_printing_time(coordinates, microsecs_to_print):
         for value in coordinates[k]:
             x,y = value
             # print(k, (x,y), f'{microsecs_to_print[k]}*({x}+{y}*{1000})')
-            printing_time.append(microsecs_to_print[k]*(x+y*1000))
+            printing_time.append(microsecs_to_print[k]*(x+1+y*1000))
 
     return (sum(printing_time))
+
+def get_deducted_tiles(coordinates, len_of_side_of_my_square, grid):
+    for key in coordinates:
+        for elem in coordinates[key]:
+            x,y= elem
+            if (x+1)<= len_of_side_of_my_square-1 and grid[x+1][y]=="|" \
+                and grid[x][y]=="-": grid[x][y] = "7"
+
+            if (y-1)<= len_of_side_of_my_square-1 and (y-1) > -1 \
+                and (x-1)<= len_of_side_of_my_square-1 and (x-1) > -1 \
+                    and grid[x][y-1] == "-" and grid[x-1][y] == "|" \
+                        and grid[x][y]==".": grid[x][y] = "J"
+
+            if (x+1)<= len_of_side_of_my_square-1 and (y+1)<= len_of_side_of_my_square-1 and \
+                grid[x][y]=="." and grid[x][y+1]=="-" and grid[x+1][y]=="|": grid[x][y]="F"
+
+            if (x-1)<= len_of_side_of_my_square-1 and (x-1) > -1 and \
+                (y-1)<= len_of_side_of_my_square-1 and (y-1) > -1 and \
+                    grid[x][y] == "#" and grid[x-1][y-1] == "L": grid[x][y-1] = "7"
+
+            if grid[x][y] == "." and (y-1)<= len_of_side_of_my_square-1 and \
+                grid[x][y-1] =="-" and (y-1) > -1 and (y+1)<= len_of_side_of_my_square-1 \
+                    and grid[x][y+1] == "-": grid[x][y] = "-"
+
+            if grid[x][y] == "." and (x-1)<= len_of_side_of_my_square-1 and (x-1) > -1 and\
+                (y+1)<= len_of_side_of_my_square-1 and grid[x-1][y] == "|" \
+                    and grid[x][y+1] == "-": grid[x][y] = "L"
+
+            if grid[x][y] == "L" and (y-1)<= len_of_side_of_my_square-1 and (y-1) > -1 and\
+                (x-1)<= len_of_side_of_my_square-1 and (x-1) > -1 and\
+                    grid[x-1][y-1] == ".": grid[x-1][y+1] = "L"
+
+
+    return grid
 
 def part1(input_name="example"):
     input_ = open(f"day_9/{input_name}.txt", "r").read().split()
@@ -193,11 +190,37 @@ def part1(input_name="example"):
     coordinates = get_coordinates(input_)
     coordinates = add_coorect_tiles_to_edges(coordinates, edges_of_my_squares)
     grid = get_grid(coordinates, len_of_side_of_my_square)
+    print()
+    grid = get_deducted_tiles(coordinates, len_of_side_of_my_square, grid)
     print_grid(grid)
     microsecs_to_print = build_microsecs_to_print()
     print()
-    coordinates = get_coordinates_plus_1(grid, exclude_char=["#", "."])
+    coordinates = get_coordinates(grid, exclude_char=["#", "."])
+    pprint(coordinates)
+    print()
     printing_time = get_printing_time(coordinates, microsecs_to_print)
     return (printing_time)
 
 print(part1("example"))
+
+"""
+F-7#F7
+L.....
+F..JF.
+L..7..
+F.....
+L-J#LJ
+
+
+F7F-.....7
+|||F..|L..
+..||FJL-..
+...LJF-..J
+L..7#L..-7
+F..JF-.F7|
+|F7#L..|||
+|||F...JLJ
+||||..---7
+LJLJL----J
+
+"""
