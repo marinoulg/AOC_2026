@@ -91,45 +91,84 @@ def one_round(set_of_coords):
     left, set_left = go_left(set_of_coords,grid)
     return up, right, down, left, set_up, set_right, set_down, set_left
 
-# up, right, down, left = one_round(set_of_coords)
-def recurrence(coords_set,d_ = 0,r_ = 0):
+def recurrence(coords_set,d_ = 0, string=str(), possible_path="", count=0):
     x,y = coords_set
     # breakpoint()
     while (x,y) not in coordinates["S"]:
         up, right, down, left, set_up, set_right, set_down, set_left = one_round((x,y))
         if d_%2==0:
             if down != 0:
+                string += down*"D"
                 if set_down in coordinates["S"]:
-                    return set_down
+                    if possible_path != string:
+                        return string
                 else:
                     d_+= 1
-                    return recurrence(set_down,d_,r_)
+                    if recurrence(set_down, d_, string, count=count-1) != recurrence(set_down, d_, string, count=count):
+                        return recurrence(set_down,d_, string)
+                    else: string
             elif up != 0:
+                string += "U"*up
                 if set_up in coordinates["S"]:
-                    return set_up
+                    return string
                 else:
                     d_+= 1
-                    return recurrence(set_up,d_,r_)
+                    if recurrence(set_up, d_, string, count=count-1) != recurrence(set_down, d_, string, count=count):
+                        recurrence(set_up,d_, string)
+                    else: string
 
         if d_%2==1:
             if left != 0:
+                string += "L"*left
                 if set_left in coordinates["S"]:
-                    return set_left
+                    return string
                 else:
                     d_+= 1
-                    return recurrence(set_left,d_,r_)
+                    if recurrence(set_left, d_, string, count=count-1) != recurrence(set_down, d_, string, count=count):
+                        return recurrence(set_left,d_, string)
+                    else: string
             elif right != 0:
+                string += "R"*right
                 if set_right in coordinates["S"]:
-                    return set_right
+                    return string
                 else:
                     d_+= 1
-                    return recurrence(set_right,d_,r_)
-    # return (x,y)
-print("start:", coordinates["@"][0])
-set_of_coords = coordinates["@"][0]
-x,y = set_of_coords
-print(coordinates["S"])
-print()
-print(reccurrence(set_of_coords))
-# print()
-# pprint(coordinates)
+                    if recurrence(set_right, d_, string, count=count-1) != recurrence(set_down, d_, string, count=count):
+                        return recurrence(set_right,d_, string)
+                    else: return string
+
+        count+=1
+        print(string, count)
+
+
+
+i = 1
+set_of_coords = coordinates["@"][i]
+print("start:", coordinates["@"][i])
+up, right, down, left, set_up, set_right, set_down, set_left = one_round(coordinates["@"][i])
+
+values = {}
+for elem in ([up,down,left,right]):
+    if elem not in values: values[elem] = 1
+    else: values[elem] += 1
+
+if values[0] == 3:
+    print(recurrence(set_of_coords, d_=0))
+    # print(recurrence(set_of_coords, d_=1))
+else:
+    print(up, right, down, left)
+    if up > 0:
+        print("up")
+        print(recurrence(set_of_coords, d_=0))
+    if down > 0:
+        print("down")
+        print(recurrence(set_of_coords, d_=0))
+    if left > 0:
+        print("left")
+        print(recurrence(set_of_coords, d_=1))
+    if right > 0:
+        print("right")
+        print(recurrence(set_of_coords, d_=1))
+
+
+# print(recurrence(set_of_coords, d_=1))
