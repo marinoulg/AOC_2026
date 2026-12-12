@@ -91,54 +91,45 @@ def one_round(set_of_coords):
     left, set_left = go_left(set_of_coords,grid)
     return up, right, down, left, set_up, set_right, set_down, set_left
 
-def recurrence(coords_set,d_ = 0, string=str(), possible_path="", count=0):
+def recurrence(coords_set,d_, string):
     x,y = coords_set
-    # breakpoint()
-    while (x,y) not in coordinates["S"]:
+
+    while coords_set not in coordinates["S"]:
         up, right, down, left, set_up, set_right, set_down, set_left = one_round((x,y))
         if d_%2==0:
             if down != 0:
                 string += down*"D"
                 if set_down in coordinates["S"]:
-                    if possible_path != string:
-                        return string
+                    return string
                 else:
                     d_+= 1
-                    if recurrence(set_down, d_, string, count=count-1) != recurrence(set_down, d_, string, count=count):
-                        return recurrence(set_down,d_, string)
-                    else: string
-            elif up != 0:
-                string += "U"*up
+                    return recurrence(set_down,d_, string)
+            if up != 0:
+                string += up*"U"
                 if set_up in coordinates["S"]:
                     return string
                 else:
                     d_+= 1
-                    if recurrence(set_up, d_, string, count=count-1) != recurrence(set_down, d_, string, count=count):
-                        recurrence(set_up,d_, string)
-                    else: string
+                    return recurrence(set_up,d_, string)
 
         if d_%2==1:
             if left != 0:
-                string += "L"*left
+                string += left*"L"
                 if set_left in coordinates["S"]:
                     return string
                 else:
                     d_+= 1
-                    if recurrence(set_left, d_, string, count=count-1) != recurrence(set_down, d_, string, count=count):
-                        return recurrence(set_left,d_, string)
-                    else: string
-            elif right != 0:
-                string += "R"*right
+                    return recurrence(set_left,d_, string)
+            if right != 0:
+                string += right*"R"
                 if set_right in coordinates["S"]:
                     return string
                 else:
                     d_+= 1
-                    if recurrence(set_right, d_, string, count=count-1) != recurrence(set_down, d_, string, count=count):
-                        return recurrence(set_right,d_, string)
-                    else: return string
+                    return recurrence(set_right,d_, string)
 
-        count+=1
-        print(string, count)
+        print(string)
+    return None
 
 
 
@@ -146,6 +137,7 @@ i = 1
 set_of_coords = coordinates["@"][i]
 print("start:", coordinates["@"][i])
 up, right, down, left, set_up, set_right, set_down, set_left = one_round(coordinates["@"][i])
+print([up, right, down, left], set_up, set_right, set_down, set_left)
 
 values = {}
 for elem in ([up,down,left,right]):
@@ -153,22 +145,14 @@ for elem in ([up,down,left,right]):
     else: values[elem] += 1
 
 if values[0] == 3:
-    print(recurrence(set_of_coords, d_=0))
-    # print(recurrence(set_of_coords, d_=1))
+    """
+    if only 1 way is possible
+    """
+    if (up > 0 or down > 0): print(recurrence(set_of_coords, d_=0, string=str()))
+    else: print(recurrence(set_of_coords, d_=1, string=str()))
 else:
-    print(up, right, down, left)
-    if up > 0:
-        print("up")
-        print(recurrence(set_of_coords, d_=0))
-    if down > 0:
-        print("down")
-        print(recurrence(set_of_coords, d_=0))
-    if left > 0:
-        print("left")
-        print(recurrence(set_of_coords, d_=1))
-    if right > 0:
-        print("right")
-        print(recurrence(set_of_coords, d_=1))
-
-
-# print(recurrence(set_of_coords, d_=1))
+    "if possible ways are possible, even if they do not lead to S"
+    if up > 0: print(recurrence(set_up, d_=0, string=str(up*"U")))
+    if down > 0: print(recurrence(set_down, d_=0, string=str(down*"D")))
+    # if left > 0: print(recurrence(set_left, d_=1, string=str(left*"L")))
+    # if right > 0: print(recurrence(set_right, d_=1, string=str(right*"R")))
