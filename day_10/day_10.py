@@ -162,6 +162,11 @@ def get_interm_list(ex):
     return (res)
 
 def res_part1(input_name="puzzle_input_bis"):
+    """
+    "puzzle_input_bis" was created using Excel and finding the labyrinth "a la mano" so that
+    I can later block false routes by adding "#" where necessary.
+    """
+
     input_ = open(f"day_10/{input_name}.txt", "r").read().split("\n")
 
     splits = []
