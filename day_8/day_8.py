@@ -1,9 +1,4 @@
 from datetime import datetime
-from tqdm import tqdm
-
-input_="puzzle_input"
-# input_="example"
-input_ = open(f"day_8/{input_}.txt", "r").read().split("\n")
 
 def initialize(input_, print_=False):
     password_chars = {}
@@ -55,6 +50,7 @@ def part2(input_, print_=False):
         i+=1
 
     new_start = 100000000000000
+    print(i)
 
     # because its modulo will be the remainder after each cycle is done
     modulo = (new_start%i)
@@ -62,7 +58,13 @@ def part2(input_, print_=False):
     answer = (seed_copy[i+new_start:i+new_start+modulo][-length:])
     return answer
 
+
+input_="puzzle_input"
+# input_="example"
+input_ = open(f"day_8/{input_}.txt", "r").read().split("\n")
+
 now = datetime.now()
 res = (part2(input_))
 after = datetime.now()
 print(res, after-now)
+print()
