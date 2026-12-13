@@ -186,3 +186,23 @@ def res_part1(input_name="puzzle_input_bis"):
     return prod(results)
 
 print(res_part1())
+
+#  ------------ Part 2 ------------
+input_name="puzzle_input_bis"
+input_ = open(f"day_10/{input_name}.txt", "r").read().split("\n")
+
+splits = []
+for i,elem in enumerate(input_):
+    if elem == "": splits.append(i)
+
+results = []
+for i in range(len(splits)):
+    tmp = []
+    if i == 0:
+        tmp_list = get_interm_list("\n".join(input_[:splits[i]]))
+        for elem in tmp_list: tmp.append((elem))
+    else:
+        tmp_list = get_interm_list("\n".join(input_[splits[i-1]:splits[i]]))
+        for elem in tmp_list: tmp.append((elem))
+    results.append((tmp))
+print(results)
